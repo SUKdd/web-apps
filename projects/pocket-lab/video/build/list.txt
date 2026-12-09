@@ -1,0 +1,8 @@
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/intro.mp4'
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/scope.mp4'
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/real.mp4'
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/spec.mp4'
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/out.mp4'
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/proto.mp4'
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/export.mp4'
+file 'C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/pocket-lab-投稿/video/build/outro.mp4'

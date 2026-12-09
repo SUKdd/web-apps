@@ -1,0 +1,35 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "长征国防知识练习"
+      }
+    },
+    {
+      "path": "pages/exam/exam",
+      "style": {
+        "navigationBarTitleText": "模拟考场",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/practice/practice",
+      "style": {
+        "navigationBarTitleText": "刷题模式"
+      }
+    },
+    {
+      "path": "pages/lookup/lookup",
+      "style": {
+        "navigationBarTitleText": "速查答案"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "长征国防知识练习",
+    "navigationBarBackgroundColor": "#8C1D18",
+    "backgroundColor": "#F5F6F8"
+  }
+}

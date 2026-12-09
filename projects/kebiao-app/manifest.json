@@ -1,0 +1,94 @@
+{
+    "@platforms": ["android"],
+    "id": "",
+    "name": "长理课表",
+    "version": {
+        "name": "1.0.0",
+        "code": "100"
+    },
+    "description": "长春理工大学课程表，含实验课与预约状态",
+    "icons": {
+        "72": "icon-72.png"
+    },
+    "launch_path": "index.html",
+    "developer": {
+        "name": "杜城",
+        "email": "",
+        "url": ""
+    },
+    "permissions": {
+        "Cache": {
+            "description": "管理应用缓存"
+        },
+        "Console": {
+            "description": "跟踪调试输出日志"
+        },
+        "Device": {
+            "description": "访问设备信息"
+        },
+        "Navigator": {
+            "description": "浏览器信息"
+        },
+        "NativeObj": {
+            "description": "原生对象"
+        },
+        "NativeUI": {
+            "description": "原生UI控件"
+        },
+        "Runtime": {
+            "description": "访问运行期环境"
+        },
+        "Storage": {
+            "description": "管理应用本地数据"
+        },
+        "Webview": {
+            "description": "窗口管理"
+        }
+    },
+    "plus": {
+        "splashscreen": {
+            "autoclose": true,
+            "waiting": false
+        },
+        "popGesture": "none",
+        "runmode": "normal",
+        "distribute": {
+            "apple": {
+                "appid": "",
+                "mobileprovision": "",
+                "password": "",
+                "p12": "",
+                "devices": "universal",
+                "frameworks": []
+            },
+            "google": {
+                "packagename": "com.ducheng.kebiao",
+                "keystore": "",
+                "password": "",
+                "aliasname": "",
+                "permissions": []
+            },
+            "orientation": [
+                "portrait-primary"
+            ],
+            "icons": {
+                "android": {
+                    "mdpi": "icon-48.png",
+                    "ldpi": "icon-48.png",
+                    "hdpi": "icon-72.png",
+                    "xhdpi": "icon-96.png",
+                    "xxhdpi": "icon-144.png"
+                }
+            },
+            "splashscreen": {
+                "android": {
+                    "mdpi": "splash-240.png",
+                    "ldpi": "splash-320.png",
+                    "hdpi": "splash-480.png",
+                    "xhdpi": "splash-720.png",
+                    "xxhdpi": "splash.png"
+                }
+            }
+        }
+    }
+}

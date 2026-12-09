@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>口袋实验室 · Pocket Lab</title>
+<meta name="description" content="浏览器里的示波器、频谱仪与双通道信号发生器。支持麦克风与声卡立体声输入，也能从耳机口 / 声卡输出两路信号，接真实示波器观察波形和李萨如图，一键导出实验记录。">
+<meta name="theme-color" content="#06080b">
+<meta property="og:title" content="口袋实验室 · Pocket Lab">
+<meta property="og:description" content="示波器、频谱仪、双通道信号发生器，全部装进一个网页。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M3 21c3.2 0 3.6-11 7-11s4.1 20 7.4 20 4.1-20 7.4-20 3.8 11 6.6 11H37" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text"><strong>口袋实验室</strong><small>POCKET LAB</small></span>
+  </div>
+
+  <nav class="modes" role="tablist" aria-label="工作模式">
+    <button role="tab" data-mode="scope" aria-selected="true">示波器</button>
+    <button role="tab" data-mode="real" aria-selected="false">真机示波器</button>
+    <button role="tab" data-mode="spectrum" aria-selected="false">频谱</button>
+    <button role="tab" data-mode="xy" aria-selected="false">XY 李萨如</button>
+    <button role="tab" data-mode="out" aria-selected="false">信号输出</button>
+    <button role="tab" data-mode="proto" aria-selected="false">通信协议</button>
+  </nav>
+
+  <div class="top-actions">
+    <button class="out-live" id="outLive" type="button" hidden title="音频输出中，点击停止">OUT</button>
+    <span class="status-pod" id="statusPod"><i></i><span id="statusText">运行中</span></span>
+    <button class="btn ghost" id="helpBtn" type="button">使用说明</button>
+    <button class="btn primary" id="exportBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+      导出记录
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="rack">
+    <section class="panel proto-panel" id="protoPanel" hidden>
+      <div class="panel-head">
+        <h2>通信协议</h2>
+        <span class="mini-tag is-input" id="protoTag">UART</span>
+      </div>
+      <div class="proto-list" role="group" aria-label="协议选择">
+        <button type="button" data-proto="uart" aria-pressed="true"><b>UART</b><small>串口 · 异步</small></button>
+        <button type="button" data-proto="eth" aria-pressed="false"><b>以太网</b><small>RJ45 · 双绞线</small></button>
+        <button type="button" data-proto="hdmi" aria-pressed="false"><b>HDMI</b><small>TMDS · 4 对</small></button>
+        <button type="button" data-proto="vga" aria-pressed="false"><b>VGA</b><small>模拟 RGB + 同步</small></button>
+        <button type="button" data-proto="dp" aria-pressed="false"><b>DisplayPort</b><small>Main Link + AUX</small></button>
+      </div>
+      <div class="proto-opts">
+        <label class="field select-field" data-proto-opt="uart">
+          <span>波特率</span>
+          <select id="uartBaud">
+            <option value="9600">9600</option>
+            <option value="19200">19200</option>
+            <option value="57600">57600</option>
+            <option value="115200" selected>115200</option>
+            <option value="921600">921600</option>
+          </select>
+        </label>
+        <label class="field select-field" data-proto-opt="eth">
+          <span>以太网速率</span>
+          <select id="ethSpeed">
+            <option value="100" selected>100BASE-TX</option>
+            <option value="1000">1000BASE-T</option>
+          </select>
+        </label>
+        <label class="field select-field" data-proto-opt="hdmi">
+          <span>视频格式</span>
+          <select id="hdmiFormat">
+            <option value="720p60">720p60</option>
+            <option value="1080p60" selected>1080p60</option>
+            <option value="4k30">4K30</option>
+          </select>
+        </label>
+        <label class="field select-field" data-proto-opt="vga">
+          <span>显示模式</span>
+          <select id="vgaFormat">
+            <option value="640" selected>640 × 480 @ 60</option>
+            <option value="800">800 × 600 @ 72</option>
+            <option value="1024">1024 × 768 @ 60</option>
+          </select>
+        </label>
+        <label class="field select-field" data-proto-opt="dp">
+          <span>链路速率</span>
+          <select id="dpRate">
+            <option value="hbr2">DP 1.2 · HBR2</option>
+            <option value="hbr3" selected>DP 1.4 · HBR3</option>
+            <option value="uhbr10">DP 2.0 · UHBR10</option>
+          </select>
+        </label>
+      </div>
+      <div class="proto-actions">
+        <button class="btn small" id="protoPlay" type="button">暂停</button>
+        <button class="btn small" id="protoNext" type="button">下一个字节</button>
+      </div>
+      <p class="micro" id="protoMicro">串口是最简单的一对一异步通信：一根 TX 线，靠“约定好的时间”逐位发送。</p>
+    </section>
+
+    <section class="panel" id="sourcePanel">
+      <div class="panel-head">
+        <h2>信号源</h2>
+        <span class="mini-tag" id="sourceTag">内置</span>
+      </div>
+
+      <div class="seg" id="sourceSeg" role="group" aria-label="信号源选择">
+        <button type="button" data-source="gen" aria-pressed="true">内置信号</button>
+        <button type="button" data-source="input" aria-pressed="false">外部输入</button>
+      </div>
+
+      <div class="input-box" id="inputBox" hidden>
+        <label class="field select-field">
+          <span>输入设备</span>
+          <select id="deviceSelect"><option value="">默认输入设备</option></select>
+        </label>
+        <button class="btn small wide" id="connectBtn" type="button">接入音频输入</button>
+        <div class="channel-row">
+          <span class="chan-badge" id="chanBadge">未接入</span>
+          <span class="chan-hint" id="chanHint">浏览器会请求音频权限</span>
+        </div>
+        <div class="levels" id="levels" hidden aria-label="输入电平">
+          <div class="level"><span>L</span><i><b id="levelL"></b></i></div>
+          <div class="level"><span>R</span><i><b id="levelR"></b></i></div>
+        </div>
+        <p class="micro">音频只在本地处理，不会上传。XY 需要左右两个声道。</p>
+      </div>
+
+      <div class="gen-box" id="genBox">
+        <div class="waves" role="group" aria-label="波形选择">
+          <button type="button" data-wave="sine" aria-pressed="true" aria-label="正弦波">
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 6 6 6h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <button type="button" data-wave="square" aria-pressed="false" aria-label="方波">
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 13V3h10v10h10V3h10v10h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <button type="button" data-wave="triangle" aria-pressed="false" aria-label="三角波">
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 13 8 3l8 10L24 3l7 10h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <button type="button" data-wave="sawtooth" aria-pressed="false" aria-label="锯齿波">
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 13 10 3v10L19 3v10L28 3v10h3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+
+        <label class="field">
+          <span>频率 <b id="freqOut">440 Hz</b></span>
+          <input type="range" id="freq" min="0" max="1000" step="1" value="633" aria-label="频率">
+        </label>
+        <label class="field">
+          <span>幅度 <b id="ampOut">1.00 V</b></span>
+          <input type="range" id="amp" min="0.05" max="2" step="0.01" value="1" aria-label="幅度">
+        </label>
+        <label class="field" id="offsetField">
+          <span>直流偏置 <b id="offsetOut">0.00 V</b></span>
+          <input type="range" id="offset" min="-1" max="1" step="0.01" value="0" aria-label="直流偏置">
+        </label>
+
+        <div class="xy-only" id="xyOnly" hidden>
+          <label class="field select-field">
+            <span>频率比 <b>Y : X</b></span>
+            <select id="ratio">
+              <option value="1">1 : 1</option>
+              <option value="2">2 : 1</option>
+              <option value="3">3 : 1</option>
+              <option value="0.5">1 : 2</option>
+              <option value="1.5">3 : 2</option>
+              <option value="0.6667">2 : 3</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>相位差 <b id="phaseOut">0°</b></span>
+            <input type="range" id="phase" min="0" max="360" step="1" value="0" aria-label="相位差">
+          </label>
+          <label class="field">
+            <span>差频 <b id="detuneOut">0.00 Hz</b></span>
+            <input type="range" id="detune" min="0" max="2" step="0.01" value="0" aria-label="差频">
+          </label>
+          <p class="micro">给 Y 声道加一点点差频，李萨如图会慢慢转起来。</p>
+        </div>
+
+        <label class="switch" id="monitorSwitch">
+          <input type="checkbox" id="monitor">
+          <span>监听输出</span>
+          <em>戴耳机，避免啸叫</em>
+        </label>
+      </div>
+
+      <div class="out-box" id="outBox" hidden>
+        <div class="out-lead">
+          <b>让电脑当信号源</b>
+          <p>从耳机口或声卡输出两路信号，接到真实示波器：左声道 → CH1（X），右声道 → CH2（Y），地 → 示波器地。</p>
+        </div>
+        <label class="field select-field">
+          <span>输出设备</span>
+          <select id="outDevice"><option value="">系统默认输出</option></select>
+        </label>
+        <button class="btn primary wide" id="outStart" type="button">开始输出</button>
+        <div class="channel-row">
+          <span class="chan-badge" id="outBadge">未启动</span>
+          <span class="chan-hint" id="outHint">浏览器要先收到一次点击才允许发声</span>
+        </div>
+        <label class="field">
+          <span>输出电平 <b id="outLevelOut">-18.0 dBFS</b></span>
+          <input type="range" id="outLevel" min="-60" max="-3" step="0.5" value="-18" aria-label="输出电平">
+        </label>
+        <svg class="out-wire" viewBox="0 0 250 100" aria-hidden="true">
+          <rect x="6" y="14" width="58" height="70" rx="8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <text x="35" y="42" text-anchor="middle" font-size="8" fill="currentColor">电脑</text>
+          <text x="35" y="56" text-anchor="middle" font-size="8" fill="currentColor">耳机口</text>
+          <text x="35" y="70" text-anchor="middle" font-size="7" fill="currentColor">/ Line Out</text>
+          <path d="M64 36h26l8 6h18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M64 62h26l8-6h18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <rect x="116" y="16" width="128" height="68" rx="8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <text x="180" y="38" text-anchor="middle" font-size="8" fill="currentColor">CH1 / X ← 左声道</text>
+          <text x="180" y="56" text-anchor="middle" font-size="8" fill="currentColor">CH2 / Y ← 右声道</text>
+          <text x="180" y="74" text-anchor="middle" font-size="7" fill="currentColor">GND ← 插头最外圈</text>
+        </svg>
+        <p class="micro">输出是线路电平（约 0–1 Vrms），先把系统音量调低再慢慢加。不要接市电、功放输出或任何高压。直流偏置在这里不生效：声卡输出经过隔直电容，只能送出交流信号。</p>
+      </div>
+    </section>
+
+    <section class="panel" id="presetPanel">
+      <div class="panel-head"><h2>快速示例</h2></div>
+      <div class="chips">
+        <button type="button" data-preset="a4">A4 · 440 Hz</button>
+        <button type="button" data-preset="mains">市电 · 50 Hz</button>
+        <button type="button" data-preset="square">1 kHz 方波</button>
+        <button type="button" data-preset="lissajous">李萨如 · 1 : 2</button>
+      </div>
+    </section>
+
+    <section class="panel wiring" id="wiringPanel">
+      <div class="panel-head"><h2>接线</h2></div>
+      <svg class="wire-fig" viewBox="0 0 240 96" aria-hidden="true">
+        <rect x="8" y="18" width="52" height="60" rx="7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <text x="34" y="44" text-anchor="middle" font-size="8" fill="currentColor">信号 A</text>
+        <text x="34" y="58" text-anchor="middle" font-size="8" fill="currentColor">信号 B</text>
+        <path d="M60 38h34l10 8h10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M60 58h34l10-8h10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="114" y="20" width="46" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="131" cy="38" r="3.2" fill="currentColor"/>
+        <circle cx="131" cy="58" r="3.2" fill="currentColor"/>
+        <text x="137" y="41" font-size="7" fill="currentColor">L</text>
+        <text x="137" y="61" font-size="7" fill="currentColor">R</text>
+        <path d="M160 38h26l10 8h30" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M160 58h26l10-8h30" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="206" y="30" font-size="7" fill="currentColor">声卡</text>
+        <text x="206" y="74" font-size="7" fill="currentColor">/ 音频接口</text>
+      </svg>
+      <p>信号 A 接左声道，信号 B 接右声道。用 3.5 mm 立体声输入或 USB 声卡；<b>只接低压音频信号</b>，不要接市电、功放输出或高压。</p>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div class="screen-shell">
+      <div class="screen-top">
+        <span class="screen-src"><i id="srcLed"></i><b id="srcName">GEN</b></span>
+        <span id="modeLabel">CH1 · 时域</span>
+        <span id="rateLabel">48.0 kSa/s</span>
+      </div>
+
+      <div class="screen" id="screenBox">
+        <canvas id="screen" aria-label="示波器显示区域"></canvas>
+        <div class="screen-note" id="screenNote" hidden></div>
+        <div class="xy-meta" id="xyMeta" hidden></div>
+        <div class="frozen-badge" id="frozenBadge" hidden>已冻结</div>
+        <div class="cursor-readout" id="cursorReadout" hidden></div>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="screen-bottom" id="screenBottom">
+        <div class="hud-group" id="hudTime">
+          <label class="hud">时基
+            <select id="timebase">
+              <option value="0.0001">0.1 ms/div</option>
+              <option value="0.0002">0.2 ms/div</option>
+              <option value="0.0005">0.5 ms/div</option>
+              <option value="0.001" selected>1 ms/div</option>
+              <option value="0.002">2 ms/div</option>
+              <option value="0.005">5 ms/div</option>
+              <option value="0.01">10 ms/div</option>
+              <option value="0.02">20 ms/div</option>
+            </select>
+          </label>
+          <label class="hud">电压档
+            <select id="volts">
+              <option value="0.1">0.1 V/div</option>
+              <option value="0.2">0.2 V/div</option>
+              <option value="0.5" selected>0.5 V/div</option>
+              <option value="1">1 V/div</option>
+              <option value="2">2 V/div</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="hud-group trigger-group" id="hudTrig">
+          <label class="hud">触发
+            <select id="trigger">
+              <option value="auto" selected>自动</option>
+              <option value="rising">上升沿</option>
+              <option value="falling">下降沿</option>
+              <option value="off">关闭</option>
+            </select>
+          </label>
+          <label class="hud level-hud">电平
+            <input type="range" id="trigLevel" min="-1" max="1" step="0.01" value="0" aria-label="触发电平">
+          </label>
+        </div>
+
+        <button class="btn small freeze" id="freezeBtn" type="button">冻结</button>
+      </div>
+
+      <div class="scope-deck" id="scopeDeck" hidden>
+        <div class="deck-top">
+          <button class="run-btn" id="realRun" type="button"><i></i><span id="realRunText">STOP</span></button>
+          <button class="deck-btn" id="realSingle" type="button">SINGLE</button>
+          <button class="deck-btn" id="realAuto" type="button">AUTO SET</button>
+          <button class="deck-btn" id="realPersist" type="button" aria-pressed="true">余辉</button>
+          <span class="deck-led" id="realTrigLed">TRIG'D</span>
+          <span class="deck-state" id="realState">RUN · AUTO</span>
+        </div>
+        <div class="deck-grid">
+          <div class="deck-group">
+            <span class="deck-title ch1">CH1</span>
+            <button class="deck-btn tiny" id="realCoup1" type="button">DC</button>
+            <select id="realVolts1" aria-label="CH1 电压档">
+              <option value="0.1">0.1 V/div</option>
+              <option value="0.2">0.2 V/div</option>
+              <option value="0.5" selected>0.5 V/div</option>
+              <option value="1">1 V/div</option>
+              <option value="2">2 V/div</option>
+            </select>
+            <label class="deck-knob"><span>POS</span><input type="range" id="realPos1" min="-3" max="3" step="0.1" value="0" aria-label="CH1 垂直位置"></label>
+          </div>
+          <div class="deck-group">
+            <span class="deck-title ch2">CH2</span>
+            <button class="deck-btn tiny" id="realCoup2" type="button">DC</button>
+            <select id="realVolts2" aria-label="CH2 电压档">
+              <option value="0.1">0.1 V/div</option>
+              <option value="0.2">0.2 V/div</option>
+              <option value="0.5" selected>0.5 V/div</option>
+              <option value="1">1 V/div</option>
+              <option value="2">2 V/div</option>
+            </select>
+            <label class="deck-knob"><span>POS</span><input type="range" id="realPos2" min="-3" max="3" step="0.1" value="0" aria-label="CH2 垂直位置"></label>
+          </div>
+          <div class="deck-group">
+            <span class="deck-title hor">HORIZONTAL</span>
+            <select id="realTime" aria-label="时基">
+              <option value="0.0001">0.1 ms/div</option>
+              <option value="0.0002">0.2 ms/div</option>
+              <option value="0.0005">0.5 ms/div</option>
+              <option value="0.001" selected>1 ms/div</option>
+              <option value="0.002">2 ms/div</option>
+              <option value="0.005">5 ms/div</option>
+              <option value="0.01">10 ms/div</option>
+              <option value="0.02">20 ms/div</option>
+            </select>
+            <label class="deck-knob"><span>POS</span><input type="range" id="realHpos" min="-1" max="1" step="0.05" value="0" aria-label="水平位置"></label>
+          </div>
+          <div class="deck-group">
+            <span class="deck-title trig">TRIGGER</span>
+            <select id="realTrigSrc" aria-label="触发源">
+              <option value="0" selected>CH1</option>
+              <option value="1">CH2</option>
+            </select>
+            <button class="deck-btn tiny" id="realEdge" type="button">↑ 上升</button>
+            <select id="realTrigMode" aria-label="触发模式">
+              <option value="auto" selected>自动</option>
+              <option value="normal">正常</option>
+            </select>
+            <label class="deck-knob"><span>LEVEL</span><input type="range" id="realTrigLevel" min="-4" max="4" step="0.1" value="0" aria-label="触发电平"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="readouts" id="readouts">
+      <article class="readout"><span id="ro1l">频率</span><strong id="ro1v">—</strong></article>
+      <article class="readout"><span id="ro2l">周期</span><strong id="ro2v">—</strong></article>
+      <article class="readout"><span id="ro3l">峰峰值</span><strong id="ro3v">—</strong></article>
+      <article class="readout"><span id="ro4l">有效值</span><strong id="ro4v">—</strong></article>
+      <article class="readout"><span id="ro5l">最大值</span><strong id="ro5v">—</strong></article>
+      <article class="readout"><span id="ro6l">占空比</span><strong id="ro6v">—</strong></article>
+    </div>
+
+    <section class="insight" id="insight">
+      <div class="insight-head">
+        <span class="kicker">READING / 怎么看</span>
+        <h3 id="insightTitle">先看波形，再看数字</h3>
+      </div>
+      <p class="insight-text" id="insightText"></p>
+      <ul class="insight-list" id="insightList"></ul>
+    </section>
+
+    <p class="hintbar" id="hintBar">
+      <span id="hintText">现在看到的是内置的 440 Hz 正弦波。想测真实信号，点左侧「外部输入」；想把信号送给真实示波器，点顶部「信号输出」。</span>
+      <button type="button" id="hintClose">知道了</button>
+    </p>
+  </section>
+</main>
+
+<footer class="sitefoot">
+  <span>口袋里的小实验室 · 所有计算都在本地浏览器完成</span>
+  <span class="mono">1024 · POCKET LAB</span>
+</footer>
+
+<dialog class="help" id="helpDialog">
+  <div class="help-head">
+    <h2>使用说明</h2>
+    <button class="icon-btn" id="helpClose" type="button" aria-label="关闭">✕</button>
+  </div>
+  <div class="help-body">
+    <section>
+      <h3>30 秒上手</h3>
+      <ol>
+        <li>打开就是内置 440 Hz 正弦波，直接能看波形。</li>
+        <li>「真机示波器」有 RUN / STOP、SINGLE、触发和电压档，按实验课上的真实流程操作。</li>
+        <li>「频谱」看频率成分；「XY 李萨如」看两个声道的相位关系；「信号输出」把电脑变成信号源。</li>
+        <li>「通信协议」看 UART / 以太网 / HDMI / VGA / DP 的物理层波形。</li>
+        <li>「导出记录」会得到一张带测量数据的实验记录图。</li>
+      </ol>
+    </section>
+    <section>
+      <h3>这些数字是什么意思</h3>
+      <dl class="glossary">
+        <div><dt>频率</dt><dd>一秒钟重复多少次，单位 Hz。440 Hz 就是每秒 440 个周期，是标准音 A4。</dd></div>
+        <div><dt>周期</dt><dd>重复一次要多久，等于 1 / 频率。440 Hz 的周期约 2.27 ms。</dd></div>
+        <div><dt>峰峰值 Vpp</dt><dd>波形最高点到最低点的落差。示波器上「几格 × 电压档」就是它。</dd></div>
+        <div><dt>有效值 RMS</dt><dd>和它发热效果相同的直流电压。正弦波的有效值约为峰值的 0.707 倍。</dd></div>
+        <div><dt>占空比</dt><dd>一个周期里高电平占的时间比例。方波 50% 就是高低各一半。</dd></div>
+        <div><dt>相位差</dt><dd>两个同频信号谁先谁后，用角度表示。90° 正好相差四分之一个周期。</dd></div>
+        <div><dt>差频</dt><dd>两个声道频率的微小差值。差 0.1 Hz，李萨如图就每秒转 0.1 圈。</dd></div>
+        <div><dt>dBFS</dt><dd>数字音频的相对电平，0 dBFS 是满刻度。越小越安全，-18 dBFS 约等于满刻度的 1/8。</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>波形告诉你什么</h3>
+      <ul>
+        <li><b>正弦波</b>：只有一个频率，最干净，频谱里是一根主频。</li>
+        <li><b>方波</b>：只有高、低两个电平，边沿很陡；频谱里除主频外还有 3×、5×… 奇次谐波。</li>
+        <li><b>三角波 / 锯齿波</b>：缓慢上升下降，锯齿波常用来模拟扫频和定时。</li>
+        <li><b>一条直线</b>：没有交流信号，或者电压档太大、幅度太小。</li>
+      </ul>
+    </section>
+    <section>
+      <h3>示波器怎么调</h3>
+      <ul>
+        <li><b>时基</b>：每一格代表多少毫秒。波形太挤就调大，太散就调小。</li>
+        <li><b>电压档</b>：每一格代表多少伏。波形超出屏幕就调大。</li>
+        <li><b>触发</b>：让波形稳定停住。上升沿 + 电平放在波形中间最常用；「自动」会在没有触发时也刷新。</li>
+      </ul>
+    </section>
+    <section>
+      <h3>真机示波器：为什么“先调密、STOP、再调疏”</h3>
+      <ol>
+        <li><b>先调密</b>：把时基调小，让一屏塞满很多周期，确认这一段信号真的抓到了。</li>
+        <li><b>按 STOP</b>：示波器停止采集，把这一整段深存储冻结成快照，同时清掉余辉。</li>
+        <li><b>再调疏</b>：把时基调大，用同一段快照重新“取景”，看局部细节。因为没有新的采样叠上来，所以不会重影。</li>
+        <li>反过来，如果一边采集一边调时基，每次扫到的相位不同，余辉叠在一起就是重影。</li>
+        <li><b>SINGLE</b>：等下一次触发后自动 STOP，适合抓单次脉冲。<b>AUTO SET</b>：按当前信号自动选时基和电压档。</li>
+        <li>触发源、上升 / 下降沿、触发电平都可以改。触发电平要落在波形上下沿之间，TRIG'D 才会亮。</li>
+      </ol>
+    </section>
+    <section>
+      <h3>通信协议模式看什么</h3>
+      <ul>
+        <li><b>UART</b>：一根 TX 线，起始位 + 8 数据位（LSB 先发）+ 停止位；没有时钟线，靠波特率对齐，常见 8N1。</li>
+        <li><b>以太网 RJ45</b>：百兆用 4B/5B + MLT-3、两对线；千兆用 4D-PAM5、四对线同时双向收发。</li>
+        <li><b>HDMI</b>：3 对 TMDS 数据线 + 1 对时钟线，8b/10b 编码，差分传输。</li>
+        <li><b>VGA</b>：R/G/B 三路模拟电压，靠 HSYNC / VSYNC 逐行逐帧扫描；前肩、同步、后肩都在消隐期里。</li>
+        <li><b>DisplayPort</b>：主链路把像素打成微包，最多 4 条 lane；AUX 负责协商、读 EDID、处理 HPD。</li>
+        <li>演示波形都做了慢放，真实速率、比特时间和编码开销以左侧读数为准。</li>
+      </ul>
+    </section>
+    <section>
+      <h3>把电脑接到真实示波器</h3>
+      <ol>
+        <li>点顶部「信号输出」，选输出设备（耳机口或 USB 声卡），点「开始输出」。</li>
+        <li>用 3.5 mm 立体声转 BNC / 鳄鱼夹线：左声道 → CH1，右声道 → CH2，插头最外圈（地）→ 示波器地。</li>
+        <li>示波器两个通道都设 0.5 V/div 左右，打开 XY 模式，就能看到李萨如图。</li>
+        <li>先把系统音量和输出电平调低，再慢慢加。输出是线路电平，不要接市电或功放输出。</li>
+        <li>把「差频」调到 0.05–0.5 Hz，真实示波器上的图形也会慢慢转。</li>
+      </ol>
+    </section>
+    <section>
+      <h3>李萨如图现象对照</h3>
+      <ul>
+        <li><b>一条斜线</b>：1 : 1，同相（0°）或反相（180°）。</li>
+        <li><b>一个圆</b>：1 : 1，相位差 90°。</li>
+        <li><b>一个椭圆</b>：1 : 1，其他相位差。</li>
+        <li><b>横 8 字 / 竖 8 字</b>：2 : 1 或 1 : 2，两个频率差一倍。</li>
+        <li><b>三个瓣</b>：3 : 1 或 1 : 3。</li>
+        <li><b>图形慢慢转</b>：两个声道频率不完全相同，转速就是差频。</li>
+        <li><b>一团乱线</b>：频率比不是简单整数，或信号里有噪声。</li>
+      </ul>
+    </section>
+    <section>
+      <h3>接入音频接口</h3>
+      <ul>
+        <li>点「外部输入」，允许浏览器使用音频设备，在下拉里选择声卡 / 音频接口。</li>
+        <li>麦克风一般是单声道，只能看波形和频谱；<b>XY 李萨如需要左右两个声道</b>。</li>
+        <li>接线：信号 A → 左声道，信号 B → 右声道（3.5 mm 立体声或声卡 Line In）。</li>
+        <li>只接低压音频信号（≤ 1 Vrms）。不要接市电、功放输出或任何高压。</li>
+        <li>音频只在本地处理，不会上传。</li>
+      </ul>
+    </section>
+    <section>
+      <h3>快捷键</h3>
+      <p><kbd>空格</kbd> 冻结 / 继续（真机模式：RUN / STOP；协议模式：播放 / 暂停） · <kbd>1</kbd>~<kbd>6</kbd> 切换模式 · <kbd>Esc</kbd> 关闭说明</p>
+    </section>
+  </div>
+  <div class="help-foot">
+    <span>Pocket Lab · 口袋实验室</span>
+    <button class="btn primary" id="helpOk" type="button">开始玩</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

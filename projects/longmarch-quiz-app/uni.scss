@@ -1,0 +1,22 @@
+/* 全局 scss 变量：页面里可直接使用 */
+$cz-red: #8C1D18;
+$cz-red-soft: #FBEDEC;
+$cz-gold: #C99A3F;
+$cz-ink: #1E2430;
+$cz-sub: #5B6573;
+$cz-line: #E3E7EE;
+$cz-bg: #F5F6F8;
+$cz-ok: #1F7A4D;
+$cz-ok-soft: #E8F6EE;
+$cz-bad: #C0392B;
+$cz-bad-soft: #FCECEA;
+
+/* uni-app 常用默认变量（保留，避免主题组件取不到） */
+$uni-color-primary: #8C1D18;
+$uni-color-success: #1F7A4D;
+$uni-color-warning: #C99A3F;
+$uni-color-error: #C0392B;
+$uni-text-color: #1E2430;
+$uni-text-color-grey: #5B6573;
+$uni-bg-color: #F5F6F8;
+$uni-border-color: #E3E7EE;
