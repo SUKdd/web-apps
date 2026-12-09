@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Vector track drawing with pixel source and millimeter dimensions">
+  <rect width="1200" height="750" fill="#14171a"/>
+  <g stroke="#ffffff" stroke-opacity=".04">
+    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200M0 675h1200"/>
+    <path d="M75 0v750M150 0v750M225 0v750M300 0v750M375 0v750M450 0v750M525 0v750M600 0v750M675 0v750M750 0v750M825 0v750M900 0v750M975 0v750M1050 0v750M1125 0v750"/>
+  </g>
+
+  <g font-family="Consolas, monospace" fill="#8b908b" font-size="12" letter-spacing="3">
+    <text x="112" y="112">483 × 528 PX</text>
+    <text x="846" y="672" fill="#5f6560">VECTOR / 1:1</text>
+  </g>
+
+  <!-- pixel source, left -->
+  <g transform="translate(120 190)">
+    <rect x="0" y="0" width="150" height="164" fill="none" stroke="#8b908b" stroke-width="1.2" stroke-opacity=".6"/>
+    <g stroke="#ffffff" stroke-opacity=".10">
+      <path d="M15 0v164M30 0v164M45 0v164M60 0v164M75 0v164M90 0v164M105 0v164M120 0v164M135 0v164"/>
+      <path d="M0 16.4h150M0 32.8h150M0 49.2h150M0 65.6h150M0 82h150M0 98.4h150M0 114.8h150M0 131.2h150M0 147.6h150"/>
+    </g>
+    <path d="M12 34h126v96H12z" fill="none" stroke="#d8d4cb" stroke-width="2"/>
+    <path d="M38 58h74v48H38z" fill="none" stroke="#d8d4cb" stroke-width="2"/>
+    <path d="M120 34h18v40" fill="none" stroke="#e8590c" stroke-width="2"/>
+    <circle cx="30" cy="46" r="3.4" fill="#e8590c"/>
+    <g font-family="Consolas, monospace" font-size="9" fill="#6f756f" letter-spacing="1">
+      <text x="0" y="188">SOURCE BITMAP</text>
+    </g>
+  </g>
+
+  <!-- arrow -->
+  <g stroke="#e8590c" stroke-width="1.6" fill="none">
+    <path d="M300 330h128" marker-end="url(#arr)"/>
+    <path d="M342 300h44M342 330h44M342 360h44" stroke-opacity=".35"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="9" fill="#8b908b" letter-spacing="1.2">
+    <text x="300" y="384">TRACE / FIT / PATCH</text>
+  </g>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#e8590c"/>
+    </marker>
+  </defs>
+
+  <!-- 1:1 track, right -->
+  <g transform="translate(500 130)">
+    <g fill="none" stroke="#b9bcb6" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M60 20h330a40 40 0 0 1 40 40v430a40 40 0 0 1-40 40H60a40 40 0 0 1-40-40V60a40 40 0 0 1 40-40z"/>
+      <path d="M120 90h210a20 20 0 0 1 20 20v300a20 20 0 0 1-20 20H120a20 20 0 0 1-20-20V110a20 20 0 0 1 20-20z" stroke-opacity=".65"/>
+    </g>
+    <path d="M60 20h330a40 40 0 0 1 40 40v430a40 40 0 0 1-40 40H60a40 40 0 0 1-40-40V60a40 40 0 0 1 40-40z" fill="none" stroke="#e8590c" stroke-opacity=".22" stroke-width="7"/>
+    <!-- guide dash -->
+    <path d="M240 90v340" stroke="#8b908b" stroke-width="1.2" stroke-dasharray="5 8" fill="none"/>
+    <!-- markers -->
+    <g fill="#e8590c">
+      <circle cx="215" cy="56" r="4"/><circle cx="330" cy="92" r="4"/><circle cx="386" cy="230" r="4"/>
+      <circle cx="330" cy="390" r="4"/><circle cx="215" cy="470" r="4"/><circle cx="92" cy="350" r="4"/>
+      <circle cx="92" cy="180" r="4"/>
+    </g>
+    <!-- garage -->
+    <path d="M372 410h34v70h-34" fill="none" stroke="#00c0d0" stroke-width="1.6"/>
+    <!-- dimensions -->
+    <g stroke="#6f756f" stroke-width="1" fill="none">
+      <path d="M-18 20h-16M-18 530h-16M-26 20v510"/>
+      <path d="M60 570v16M410 570v16M60 578h350"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="10" fill="#8b908b" letter-spacing="1">
+      <text x="-62" y="280" transform="rotate(-90 -62 280)">4400 mm</text>
+      <text x="196" y="608">4000 mm</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="9" fill="#5f6560" letter-spacing="1">
+      <text x="418" y="420">GARAGE</text>
+      <text x="120" y="252">GUIDE</text>
+    </g>
+  </g>
+
+  <g fill="#e8590c">
+    <rect x="110" y="632" width="36" height="2"/>
+    <circle cx="160" cy="633" r="3"/>
+  </g>
+</svg>

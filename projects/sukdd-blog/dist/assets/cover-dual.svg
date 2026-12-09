@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="A laptop and a desktop tower connected by a tunnel">
+  <rect width="1200" height="750" fill="#14171a"/>
+  <g stroke="#ffffff" stroke-opacity=".045">
+    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200M0 675h1200"/>
+    <path d="M75 0v750M150 0v750M225 0v750M300 0v750M375 0v750M450 0v750M525 0v750M600 0v750M675 0v750M750 0v750M825 0v750M900 0v750M975 0v750M1050 0v750M1125 0v750"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".06">
+    <circle cx="600" cy="380" r="300"/>
+    <circle cx="600" cy="380" r="220"/>
+  </g>
+
+  <g font-family="Consolas, monospace" fill="#8b908b" font-size="12" letter-spacing="3">
+    <text x="112" y="112">TWO MACHINES</text>
+    <text x="934" y="672" fill="#5f6560">ONE WORKSPACE</text>
+  </g>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.6">
+    <rect x="116" y="292" width="310" height="196" rx="4"/>
+    <rect x="138" y="314" width="266" height="152" rx="2" stroke-opacity=".35"/>
+    <path d="M84 512h374l-24-24H108z"/>
+    <path d="M166 352h132M166 380h186M166 408h94" stroke-opacity=".25"/>
+  </g>
+  <circle cx="382" cy="439" r="4" fill="#e8590c"/>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.6">
+    <rect x="800" y="222" width="252" height="330" rx="4"/>
+    <path d="M800 282h252M800 342h252M800 402h252M800 462h252" stroke-opacity=".28"/>
+    <path d="M828 250h64M828 310h104M828 370h52M828 430h82" stroke-opacity=".4"/>
+    <path d="M1052 300h34M1052 360h34M1052 420h34" stroke-opacity=".2"/>
+  </g>
+  <circle cx="1020" cy="252" r="4" fill="#e8590c"/>
+  <g fill="#e8590c" fill-opacity=".75">
+    <rect x="830" y="486" width="44" height="3"/>
+    <rect x="886" y="486" width="18" height="3"/>
+  </g>
+
+  <defs>
+    <filter id="g2" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e8590c"/>
+    </marker>
+  </defs>
+
+  <path d="M438 430h346" fill="none" stroke="#e8590c" stroke-width="2" filter="url(#g2)" marker-end="url(#a2)"/>
+  <path d="M438 396h346" fill="none" stroke="#788078" stroke-width="1.2" stroke-dasharray="5 8"/>
+  <path d="M438 466h346" fill="none" stroke="#788078" stroke-width="1.2" stroke-dasharray="5 8"/>
+  <path d="M784 396c-90-64-202-64-292 0" fill="none" stroke="#788078" stroke-width="1.2" stroke-dasharray="3 7" stroke-opacity=".7"/>
+
+  <g font-family="Consolas, monospace" font-size="11" letter-spacing="2" fill="#818881">
+    <text x="512" y="384">CLIP</text>
+    <text x="512" y="490">MEDIA</text>
+    <text x="548" y="516" fill="#e8590c">TUNNEL 8899</text>
+  </g>
+
+  <g fill="#e8590c">
+    <rect x="110" y="632" width="36" height="2"/>
+    <circle cx="160" cy="633" r="3"/>
+  </g>
+</svg>

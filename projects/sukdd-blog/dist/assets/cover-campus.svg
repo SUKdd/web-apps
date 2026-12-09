@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="A laptop sending a login request through an access controller to a portal server">
+  <rect width="1200" height="750" fill="#14171a"/>
+  <g stroke="#ffffff" stroke-opacity=".045">
+    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200M0 675h1200"/>
+    <path d="M75 0v750M150 0v750M225 0v750M300 0v750M375 0v750M450 0v750M525 0v750M600 0v750M675 0v750M750 0v750M825 0v750M900 0v750M975 0v750M1050 0v750M1125 0v750"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".07">
+    <circle cx="240" cy="360" r="270"/>
+    <circle cx="240" cy="360" r="205"/>
+    <circle cx="240" cy="360" r="140"/>
+  </g>
+
+  <g font-family="Consolas, monospace" fill="#8b908b" font-size="12" letter-spacing="3">
+    <text x="175" y="112">UNAUTHENTICATED</text>
+    <text x="1055" y="672" text-anchor="end" fill="#5f6560">PORTAL 172.16.30.98</text>
+  </g>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.6">
+    <rect x="130" y="405" width="230" height="148" rx="3"/>
+    <path d="M100 578h290l-18-25H118z"/>
+    <path d="M150 435h190M150 458h120" stroke-opacity=".28"/>
+  </g>
+  <circle cx="338" cy="435" r="4" fill="#e8590c"/>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.6">
+    <rect x="848" y="242" width="214" height="330" rx="3"/>
+    <path d="M848 292h214M848 342h214M848 392h214M848 442h214M848 492h214" stroke-opacity=".3"/>
+    <path d="M916 242v-52M994 242v-70M916 190h78" stroke-opacity=".7"/>
+    <path d="M916 172v-20M994 152v-20"/>
+  </g>
+  <circle cx="1032" cy="269" r="4" fill="#e8590c"/>
+  <g fill="#e8590c" fill-opacity=".7">
+    <rect x="874" y="310" width="34" height="3"/>
+    <rect x="874" y="360" width="58" height="3"/>
+    <rect x="874" y="410" width="22" height="3"/>
+  </g>
+
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e8590c"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#788078"/>
+    </marker>
+  </defs>
+
+  <path d="M368 500C520 500 610 398 840 398" fill="none" stroke="#e8590c" stroke-width="2.4" filter="url(#glow)" marker-end="url(#arrow)"/>
+  <path d="M846 278C690 150 470 150 315 250" fill="none" stroke="#788078" stroke-width="1.3" stroke-dasharray="7 9" marker-end="url(#arrow-dim)"/>
+  <g font-family="Consolas, monospace" font-size="11" fill="#788078" letter-spacing="2">
+    <text x="480" y="168">302 LOCATION: wlanacname = ...</text>
+  </g>
+
+  <g fill="#e8590c">
+    <rect x="150" y="632" width="36" height="2"/>
+    <circle cx="200" cy="633" r="3"/>
+  </g>
+</svg>

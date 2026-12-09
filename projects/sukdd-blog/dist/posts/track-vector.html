@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把一张 483 像素的赛道图，放大到 4 米 · 杜城</title>
+<meta name="description" content="原图只够在 Word 里看个大概，打印出来却要 4000 × 4400 mm。中间隔着六次重画、两个线头和一张对不上的车库尺寸。">
+<meta name="author" content="杜城">
+<meta property="og:type" content="article">
+<meta property="og:title" content="把一张 483 像素的赛道图，放大到 4 米">
+<meta property="og:description" content="六版矢量重绘、两个线头、0.62% 的拉伸，以及一张必须找组委会核对的尺寸表。">
+<meta property="og:url" content="https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/track-vector.html">
+<meta property="og:site_name" content="杜城 · SUKdd Notes">
+<meta property="og:image" content="https://sukdd-notes-8ywbx4bd85k.qoder.website/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-10-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/track-vector.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  try {
+    var saved = localStorage.getItem('sukdd-theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="../assets/app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "把一张 483 像素的赛道图，放大到 4 米",
+  "datePublished": "2026-10-20",
+  "author": { "@type": "Person", "name": "杜城" },
+  "inLanguage": "zh-CN"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="read-progress" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="回到首页">
+      <span class="mark" aria-hidden="true">杜</span>
+      <span class="brand-text"><strong>杜城</strong><small>SUKdd · Notes</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../archive.html" aria-current="page">文章</a>
+      <a href="../about.html">关于</a>
+      <a class="nav-ext" href="https://github.com/SUKdd" target="_blank" rel="noopener">GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="切换颜色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="post-head">
+    <img class="post-head-bg" src="../assets/cover-track.svg" alt="">
+    <div class="wrap">
+      <div class="post-crumb">
+        <a href="../index.html">首页</a><span>/</span><a href="../archive.html">文章</a><span>/</span><span>图像 / 工程</span>
+      </div>
+      <h1>把一张 483 像素的赛道图，放大到 4 米</h1>
+      <p class="post-sub">原图只够在 Word 里看个大概，打印出来却要 4000 × 4400 mm。中间隔着六次重画、两个线头和一张对不上的车库尺寸。</p>
+      <div class="post-head-meta">
+        <span class="cat">图像 / 工程</span><span class="sep"></span>
+        <span>2026.10.20</span><span class="sep"></span>
+        <span>约 11 分钟</span><span class="sep"></span>
+        <span>赛道复刻</span>
+      </div>
+      <div class="post-head-tags">
+        <span>OpenCV</span><span>SVG</span><span>矢量重绘</span><span>印刷</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="post-main">
+    <div class="wrap post-layout">
+      <aside class="toc" aria-label="目录">
+        <p class="toc-title">On this page</p>
+        <nav data-toc></nav>
+      </aside>
+
+      <article class="post-body">
+        <details class="toc-mobile">
+          <summary>本文目录</summary>
+          <ol data-toc></ol>
+        </details>
+
+        <p>我要重画的赛道图来自赛项要求里的 Word 文档，只有 483 × 528 像素。在屏幕上还能看清，打印却要出到 4 米宽：这样一算，每个像素会被拉到 8 毫米以上，斜线和圆弧上的台阶就藏不住了。</p>
+        <p>我起初以为，放大后描一遍，再导出 PDF 就够了。实际做了六版，前一版的线条刚处理好，又会发现别的地方不对。下面按处理过程记一下，也把图上几处和规则正文对不上的尺寸留在这里，之后还得核对。</p>
+
+        <h2 id="source"><span class="n">01</span>起点：一张不能放大的位图</h2>
+        <p>翻回规程，能找到的明确尺寸只有这些：场地长 4.4 m、宽 4 m；车库挡板高 500 mm、宽 400 mm；锥桶高 80 mm、底部直径 78 mm。至于路面宽度、环岛直径、车库位置和标记点坐标，示意图里都没标。</p>
+        <p>缺的尺寸不能由我来定，所以先<strong>按示意图 1:1 复刻</strong>，再把量出来的值和规则正文逐条对一遍。这样得到的仍然只是“示意图级”的图纸，不能当官方尺寸表用。</p>
+        <p>原图 483 × 528 的宽高比是 1.0932，而 4.4 / 4.0 = 1.1000，差 0.62 %。为了出严格 4000 × 4400 mm 的成品，纵向被拉伸了 0.62 %，对应 4.4 m 方向上内部线条最多偏 27 mm。肉眼看不出来，但如果官方要求等比，成品会变成 4000 × 4373 mm。</p>
+
+        <h2 id="classify"><span class="n">02</span>先把颜色拆开</h2>
+        <p>动手重画时，我先按颜色把图拆开。需要区分的有蓝色底、白色路面、黑色车道线/人行横道、青色车库框、蓝色锥桶，另外还有一层浅蓝虚线引导轨迹。</p>
+        <p>做法是先 4 倍双三次放大，再按 BGR 阈值逐像素分类；分不到的像素用最近邻的已分类连通域回填，避免轮廓上出现空洞。标记点的圆盘和数字先整体抹掉，再用外圈出现最多的颜色填回去，否则每个圆都会在矢量图里留下一个带数字的洞。</p>
+        <div class="code">
+          <div class="code-top"><span>python / 颜色分类</span><button class="copy" type="button">复制</button></div>
+          <pre><code>b, g, r = img[:,:,0].astype(int), img[:,:,1].astype(int), img[:,:,2].astype(int)
+mx = np.maximum(np.maximum(b, g), r)
+mn = np.minimum(np.minimum(b, g), r)
+
+black = mx &lt; 90
+cone  = (b &gt; 120) &amp; (r &lt; 80) &amp; (g &lt; 100) &amp; (mx &lt; 200)
+cyan  = (g &gt; 165) &amp; (b &gt; 175) &amp; (r &lt; 100)
+white = mn &gt;= 230
+blue  = (b &gt; 175) &amp; (r &lt; 70) &amp; (g &lt; 165)</code></pre>
+        </div>
+        <p>分类完之后，每一类单独取轮廓：<code>cv2.findContours</code> 拿外轮廓和内轮廓，<code>approxPolyDP</code> 以 2.6 像素（4 倍图上的值，相当于原图 0.65 像素）做折线简化，再除以放大倍数，写成 SVG 的 <code>M/L/Z</code> 路径。这一步得到的是“描摹版”：忠实、边缘细碎、放大后能看出像素的锯齿。</p>
+
+        <h2 id="six"><span class="n">03</span>轮廓不是几何</h2>
+        <p>描摹版的轮廓是像素边界，不是线条中心。它能把原图每一处毛边都保留下来，但不适合当施工图：线条宽度会随像素格波动，圆弧看起来仍然是折线。于是有了另外几种处理：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>版本</th><th>做法</th><th>优点</th><th>问题</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>描摹版</td><td>逐像素描轮廓</td><td>忠实度最高</td><td>边缘是细分折线，放大后有锯齿感</td></tr>
+              <tr><td>几何重建版</td><td>描两边轮廓再填色</td><td>线条是真正的面</td><td>个别弯道宽度漂 1–2 px</td></tr>
+              <tr><td>等宽版</td><td>直线严格水平/垂直，曲线为正圆弧，等宽描边</td><td>尺寸干净</td><td>弯道与直线交接处是硬拐</td></tr>
+              <tr><td>圆滑版</td><td>圆弧为单一整圆，与直线相切</td><td>线条顺</td><td>人行横道条偏宽 1 px，与车道线粘连</td></tr>
+              <tr><td>圆滑版 2</td><td>修掉“bbox 内其它连通域被误当成本体”的 bug</td><td>人行横道不再重复画</td><td>线头是圆头，两处可见</td></tr>
+              <tr><td><strong>圆滑版 3</strong></td><td>圆滑版 2 + 两处线头按几何重建版回溯</td><td>窗内与几何版逐像素一致</td><td>只出 1:1 原画版</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>“圆滑版 2”的 bug 值得单独说。取黑色连通域时，程序会用一个包围盒裁出每个候选区域；人行横道落在车道线的包围盒里，结果被当成了车道线的一部分，重复画了一遍，还撑宽了 1 像素，最后和车道线粘在一起。修法不是调阈值，而是在连通域阶段就把“属于同一几何体”的判定改掉。</p>
+
+        <h2 id="caps"><span class="n">04</span>六版，最后只改两个线头</h2>
+        <p>圆滑版 2 已经能用了，但有两处线头不对：左上角竖线的上端，圆滑版是“圆弧收尾 + 圆头”，线尾会向左弯出约 20 mm，末端是个圆疙瘩；车库口的斜线收尾带一个明显的钩，端头也是圆的。几何重建版在这两处是笔直的竖线/斜线加方口切断。</p>
+        <p>最后的做法不是重画整张图，而是开两个矩形窗口，窗内直接用几何重建版的图层，窗外仍是圆滑版 2，两者用互补的 <code>clip-path</code> 拼起来。接缝取在两版中心线重合的位置（左上 y=1000 mm、车库 y=2165 mm，实测偏差 ≤ 0.1 mm）。</p>
+        <figure class="fig">
+          <div class="fig-viewport">
+          <svg viewBox="0 0 760 300" role="img" aria-label="两个局部窗口用几何版图层替换圆滑版线头，接缝位于中心线重合处">
+            <rect width="760" height="300" fill="#121518"/>
+            <g stroke="#ffffff" stroke-opacity=".05">
+              <path d="M0 60h760M0 120h760M0 180h760M0 240h760"/>
+              <path d="M60 0v300M180 0v300M300 0v300M420 0v300M540 0v300M660 0v300"/>
+            </g>
+            <g font-family="Consolas, monospace" font-size="10" fill="#7f857f" letter-spacing="1.2">
+              <text x="40" y="40">SMOOTH 2</text>
+              <text x="330" y="40">PATCH WINDOW</text>
+              <text x="600" y="40">GEO PATCH</text>
+            </g>
+            <g fill="none" stroke="#b9bcb6" stroke-width="2">
+              <path d="M80 250V110"/>
+              <path d="M80 110c0-22 18-34 40-34" stroke-linecap="round"/>
+              <path d="M240 250V110"/>
+              <path d="M240 110h40"/>
+              <path d="M480 250V110"/>
+              <path d="M480 110h40"/>
+            </g>
+            <g fill="none" stroke="#e8590c" stroke-width="1.4" stroke-dasharray="5 5">
+              <rect x="220" y="70" width="90" height="80"/>
+              <rect x="460" y="70" width="90" height="80"/>
+            </g>
+            <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#8b908b">
+              <text x="80" y="278">圆头 + 外弯</text>
+              <text x="230" y="278">只换窗内</text>
+              <text x="470" y="278">方口切断</text>
+            </g>
+            <path d="M320 110h120" stroke="#6f756f" stroke-width="1.2" marker-end="url(#a2)"/>
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="#6f756f"/>
+              </marker>
+            </defs>
+          </svg>
+          </div>
+          <figcaption>两处窗口内直接用几何版的线头，窗外保持圆滑版 2。整幅图的差异只有 0.077%，全部落在窗口内。</figcaption>
+        </figure>
+        <p>拼完后，我用像素差检查有没有改到窗口外：两个窗口内，新图与几何版零差异；窗口之外，与圆滑版 2 逐像素一致。整幅差异是 0.077%，这至少确认了这次替换只动了要改的地方。</p>
+
+        <h2 id="measure"><span class="n">05</span>量出来的尺寸和规则打架</h2>
+        <p>按 4000 / 483 ≈ 8.28 mm/px、4400 / 528 ≈ 8.33 mm/px 换算，从图上量到的关键值如下：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>项目</th><th>图上量值</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>白色路面宽</td><td>约 490 mm</td><td>比车宽 280 mm 宽，能进车</td></tr>
+              <tr><td>车道中心黑线</td><td>约 40 mm</td><td>—</td></tr>
+              <tr><td>环岛圆盘</td><td>φ 约 545 mm</td><td>标记点 6 处</td></tr>
+              <tr><td>车库外框</td><td>约 477 × 628 mm</td><td>青色标线外缘</td></tr>
+              <tr><td>车库内空</td><td><strong>约 401 × 575 mm</strong></td><td>左侧墙 582、右侧 568，开口是斜的</td></tr>
+              <tr><td>人行横道</td><td>6 条，373 × 183 mm</td><td>条宽 33 mm，间距 58 mm</td></tr>
+              <tr><td>锥桶（图上符号）</td><td>约 157 × 242 mm</td><td>实物是 φ78 × 高 80 mm</td></tr>
+              <tr><td>标记点圆</td><td>φ 约 174 mm</td><td>1–8 号坐标见标注版</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>最明显的一处矛盾在车库。规则说车库由 <strong>3 块挡板</strong>围成开口矩形，每块宽 400 mm、高 500 mm。3 块板总长 1200 mm，按最自然的摆法（后墙 1 块、两侧各 1 块），内空大约只能到 <strong>400 × 400 mm</strong>。而图上这圈青色标线要求的内空是 401 × 575 mm，沿墙需要 401 + 2×575 ≈ 1551 mm，相当于 4 块板的长度。现场按图摆，3 块板围不出这个圈。</p>
+        <p>按上面的量法和摆法，示意图与文字描述确实对不上，但仅凭这张图，我还不能判断现场该用哪组尺寸。先把这处差异标出来，等拿到组委会的《赛道搭建尺寸要求》，再逐条核对。</p>
+        <p>另外两处也必须按“示意”处理：人行横道规则写明位于标记点 8 与车库之间的<strong>随机位置</strong>，不能印死在整张地贴上；锥桶的相对位置和距离赛前一个月才通知，而且示意图把锥桶画大了（157 × 242 mm 对实物 φ78 × 80 mm）。因此线下赛更稳妥的做法是：地贴只印赛道本体，人行横道和锥桶做成单独的小贴纸，现场按裁判要求摆放。</p>
+        <div class="callout neutral">
+          <span class="callout-label">不要删掉虚线</span>
+          <p>浅蓝色的 <code>guide</code> 虚线不是装饰。规则原文要求无人车“按照虚线所示的轨迹避开障碍物运行”，比赛用图必须印。图层可以分色，但不能把这一层删掉。</p>
+        </div>
+
+        <h2 id="pdf"><span class="n">06</span>给厂家的文件</h2>
+        <p>最终交付的 1:1 PDF 页面实测 4000.2 × 4399.9 mm，内容是纯矢量：内容流里 5991 个贝塞尔曲线命令、299 条直线命令，没有位图；标记点数字用的 Arial Bold 已嵌入子集，换电脑打开不会掉字；四周满版，不需要出血。</p>
+        <p>打印本身比画图更容易翻车。4 米宽超过常见卷材幅宽，必须拼幅；拼缝建议走 x = 2000 mm（或 1333 / 2667 mm），这几条线避开了标记点、车道线、人行横道和车库。材质首选哑光 PVC 地贴膜：反光会在摄像头里变成白斑，把蓝色底冲成接近白，边界线和车道线直接判错。退而求其次是加厚哑光喷绘布（≥510 g/㎡），但必须现场绷平压边。卷筒发货、严禁折叠——折痕是永久白线，正好穿过车道线。</p>
+        <p>下单前先打一张 500 × 500 mm 小样，确认哑光度和蓝色饱和度，再批量。这个动作只要几十块钱，能省掉一整张 4 米地贴的返工。</p>
+
+        <h2 id="open"><span class="n">07</span>还没确认的六条</h2>
+        <p>这张图目前能直接打印，但它仍然是“按 docx 里那张 483 × 528 像素示意图 1:1 复刻”的版本。规程自己写着“严格按照组委会提供的赛道搭建尺寸要求布置”，说明另有一份尺寸表，赛前 1–2 周才发。拿到之后要逐条核对：</p>
+        <ol>
+          <li>车库内空到底是 400 × 400 还是图上这个 401 × 575；</li>
+          <li>人行横道的随机范围，以及是否允许现场贴；</li>
+          <li>锥桶位置和数量，线下赛是否以现场为准；</li>
+          <li>“边界线”是否另有单独一条白实线；</li>
+          <li>路面宽 490、环岛 φ545、标记点 1–8 坐标；</li>
+          <li>比赛是线上还是线下——线上赛场地固定，现有这版可以直接用；线下赛建议出贴纸版。</li>
+        </ol>
+        <p>六版改下来，线条和两个线头都处理好了，尺寸上的疑问却还在。我先把这版留作示意图的复刻稿；等那份尺寸表到了，尤其要回来看车库，不能因为图已经画得整齐，就默认这些量值都能用于搭建。</p>
+
+        <div class="stat-grid">
+          <div class="stat"><b>483×528</b><span>源图像素<br>放大到 4 米</span></div>
+          <div class="stat"><b>6</b><span>版矢量图<br>最后只改两处</span></div>
+          <div class="stat"><b>5991</b><span>条贝塞尔曲线<br>无位图</span></div>
+          <div class="stat"><b>0.077%</b><span>拼接后差异<br>全在两窗口内</span></div>
+        </div>
+
+        <div class="post-end">
+          <span class="end-mark" aria-hidden="true"></span>
+          <span>完</span>
+          <span class="end-tags"><i>OpenCV</i><i>SVG</i><i>矢量重绘</i><i>印刷</i></span>
+        </div>
+
+        <nav class="post-nav" aria-label="文章导航">
+          <a href="solar-car.html">
+            <span class="dir">上一篇</span>
+            <span class="t">三分钟，十二米：一台太阳能小车的能量账</span>
+          </a>
+          <a class="next" href="low-spec.html">
+            <span class="dir">下一篇</span>
+            <span class="t">4.3 fps 的网页游戏，怎么救回来</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html" aria-label="回到首页">
+          <span class="mark" aria-hidden="true">杜</span>
+          <span class="brand-text"><strong>杜城</strong><small>SUKdd · Notes</small></span>
+        </a>
+        <p class="foot-note">写字的地方。没有统计脚本，没有评论框，也不收集你的任何信息。</p>
+      </div>
+      <div class="foot-links">
+        <a href="../archive.html">文章</a>
+        <a href="../about.html">关于</a>
+        <a href="https://github.com/SUKdd" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://gitcode.com/SUK_dd" target="_blank" rel="noopener">GitCode ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> 杜城 · SUKdd</span>
+      <span>HAND-WRITTEN HTML / CSS / JS</span>
+    </div>
+    <div class="foot-word" aria-hidden="true">SUKdd</div>
+  </div>
+</footer>
+</body>
+</html>

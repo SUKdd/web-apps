@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>杜城 · SUKdd Notes</title>
+    <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/</link>
+    <description>杜城的个人笔记：校园网、嵌入式、自动化与光通信。记录那些真正跑起来过的东西。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 29 Oct 2026 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://sukdd-notes-8ywbx4bd85k.qoder.website/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>两个按钮，看着就是不太对</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/blog-buttons.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/blog-buttons.html</guid>
+      <pubDate>Thu, 29 Oct 2026 10:00:00 +0800</pubDate>
+      <category>随手记</category>
+      <description>从说不清的不好看，到暖白按钮和一根细箭头。记下博客首页两个入口的修改，也留着以后再看的余地。</description>
+    </item>
+    <item>
+      <title>风景照片，慢一点也没关系</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/slow-landscapes.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/slow-landscapes.html</guid>
+      <pubDate>Thu, 29 Oct 2026 10:00:00 +0800</pubDate>
+      <category>随手记</category>
+      <description>只选山水，先挑片再拷贝，允许裁剪和调色。比起最大的分辨率和更多特效，我更想给画面一点平稳展开的时间。</description>
+    </item>
+    <item>
+      <title>看到新工具，先别急着装</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/choosing-ai-tools.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/choosing-ai-tools.html</guid>
+      <pubDate>Thu, 29 Oct 2026 10:00:00 +0800</pubDate>
+      <category>随手记</category>
+      <description>从百度开源 OCR 的本地部署评估，到博客按钮的视觉判断：先明确任务，用脱敏材料验收，再考虑安装和维护。</description>
+    </item>
+
+    <item>
+      <title>三种电桥，一条不太听话的直线</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/strain-gauge.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/strain-gauge.html</guid>
+      <pubDate>Fri, 23 Oct 2026 09:30:00 +0800</pubDate>
+      <category>实验 / 传感器</category>
+      <description><![CDATA[0.0635、0.1751、0.3638 mV/g：单臂、半桥、全桥三组实测数据，和 1 : 2 : 4 的理论值。模板上的单位还写错了。]]></description>
+    </item>
+
+    <item>
+      <title>把一学期的课表塞进一个页面</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/kebiao.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/kebiao.html</guid>
+      <pubDate>Thu, 22 Oct 2026 21:30:00 +0800</pubDate>
+      <category>自用工具</category>
+      <description><![CDATA[主课表在教务，实验预约在另一个系统，考表又在第三个入口。用一个手写 HTML 把它们合成一张按周翻看的网格，顺手解决了一个跨 WebView 搬数据的问题。]]></description>
+    </item>
+
+    <item>
+      <title>把校园网登录做成一次双击</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/campus-network.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/campus-network.html</guid>
+      <pubDate>Thu, 22 Oct 2026 10:30:00 +0800</pubDate>
+      <category>网络 / 逆向</category>
+      <description><![CDATA[同一套账号密码，在 CUSTE 上能登，在宿舍的路由器下却报 VLAN 错误。为了少点两下鼠标，我把 Dr.COM EPortal 的登录协议、接入身份和失败模式翻了一遍。]]></description>
+    </item>
+
+    <item>
+      <title>三分钟，十二米：一台太阳能小车的能量账</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/solar-car.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/solar-car.html</guid>
+      <pubDate>Wed, 21 Oct 2026 20:00:00 +0800</pubDate>
+      <category>嵌入式 / 电源</category>
+      <description><![CDATA[20 F、180 秒、12.24 米：先把规则翻译成能量预算，再决定升压芯片和最后一秒的控制策略。]]></description>
+    </item>
+
+    <item>
+      <title>把一张 483 像素的赛道图，放大到 4 米</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/track-vector.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/track-vector.html</guid>
+      <pubDate>Tue, 20 Oct 2026 20:00:00 +0800</pubDate>
+      <category>图像 / 工程</category>
+      <description><![CDATA[原图 483 × 528 像素，打印要 4000 × 4400 mm。六版矢量重绘、两个线头和一张必须找组委会核对的尺寸表。]]></description>
+    </item>
+
+    <item>
+      <title>4.3 fps 的网页游戏，怎么救回来</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/low-spec.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/low-spec.html</guid>
+      <pubDate>Mon, 19 Oct 2026 20:00:00 +0800</pubDate>
+      <category>做点好玩的</category>
+      <description><![CDATA[从 4.3 到 18.8 fps：先跑隔离测试，再关毛玻璃、拆渲染层、压背景图，以及三个不是性能的问题。]]></description>
+    </item>
+
+    <item>
+      <title>两台电脑，一台在用</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/dual-machine.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/dual-machine.html</guid>
+      <pubDate>Sun, 18 Oct 2026 20:00:00 +0800</pubDate>
+      <category>基础设施</category>
+      <description><![CDATA[性能在台式机，场景在笔记本。用 SSH 隧道、剪贴板桥和一块网页，把两台机器接成一个工作台。]]></description>
+    </item>
+
+    <item>
+      <title>给家里的小朋友做一个能玩的游戏</title>
+      <link>https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/kids-games.html</link>
+      <guid isPermaLink="true">https://sukdd-notes-8ywbx4bd85k.qoder.website/posts/kids-games.html</guid>
+      <pubDate>Mon, 12 Oct 2026 20:00:00 +0800</pubDate>
+      <category>做点好玩的</category>
+      <description><![CDATA[比“教育意义”更难的，是让她愿意再点开一次。记录几个小关卡、一套题库，和一些被真实用户打败的瞬间。]]></description>
+    </item>
+  </channel>
+</rss>

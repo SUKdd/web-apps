@@ -1,0 +1,57 @@
+[
+  {
+    "id": "scope",
+    "chapter": "01 · 示波器",
+    "caption": "双通道示波器：频率、周期、峰峰值、有效值实时测量",
+    "lead": 0.25,
+    "audio_dur": 15.372,
+    "offset": 2.028,
+    "dur": 20.45,
+    "webm": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\scenes\\scope.webm",
+    "errors": []
+  },
+  {
+    "id": "real",
+    "chapter": "02 · 真机示波器",
+    "caption": "先调密 → STOP 冻结 → 再调疏，不会重影",
+    "lead": 0.25,
+    "audio_dur": 16.416,
+    "offset": 2.737,
+    "dur": 22.008,
+    "webm": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\scenes\\real.webm",
+    "errors": []
+  },
+  {
+    "id": "spec",
+    "chapter": "03 · 频谱与李萨如",
+    "caption": "频谱看频率成分，XY 看两个声道的相位关系",
+    "lead": 0.25,
+    "audio_dur": 11.736,
+    "offset": 2.011,
+    "dur": 16.007,
+    "webm": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\scenes\\spec.webm",
+    "errors": []
+  },
+  {
+    "id": "proto",
+    "chapter": "05 · 通信协议",
+    "caption": "UART / 以太网 / HDMI / VGA / DP 物理层波形",
+    "lead": 0.25,
+    "audio_dur": 20.304,
+    "offset": 2.048,
+    "dur": 26.785,
+    "webm": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\scenes\\proto.webm",
+    "errors": []
+  },
+  {
+    "id": "outro",
+    "chapter": "口袋实验室",
+    "caption": "把实验室装进口袋里",
+    "lead": 0.35,
+    "audio_dur": 3.636,
+    "offset": 2.04,
+    "dur": 7.508,
+    "webm": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\scenes\\outro.webm",
+    "errors": []
+  }
+]

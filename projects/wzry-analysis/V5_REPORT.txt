@@ -1,0 +1,14 @@
+OK   pool-影
+OK   pool-孙权
+OK   pos-打野
+OK   pos-游走
+OK   pos-射手
+OK   pos-中路a
+OK   ch5-识别说明
+WARN 残留 大司命 x6
+WARN 残留 敖隐 x3
+WARN 残留 少司缘 x1
+WARN 残留 姬小满 x1
+OK   ch1-无需改
+--- 大小 13280 -> 13307
+--- 语法OK

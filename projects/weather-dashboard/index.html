@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeskMon 天气看板</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <p class="eyebrow">DESKMON · WEATHER</p>
+        <h1>天气与空气质量</h1>
+      </div>
+      <div class="top-right">
+        <span id="status" class="pill">连接中…</span>
+        <button id="refreshBtn" type="button">刷新</button>
+      </div>
+    </header>
+
+    <section id="alert" class="alert hidden"></section>
+
+    <section class="hero grid">
+      <article class="card current">
+        <div class="card-head">
+          <h2>当前天气</h2>
+          <span id="source" class="muted"></span>
+        </div>
+        <div class="current-body">
+          <div>
+            <p id="city" class="city">—</p>
+            <p id="temp" class="temp">--°</p>
+            <p id="condition" class="condition">等待数据</p>
+          </div>
+          <dl class="metrics" id="metrics"></dl>
+        </div>
+      </article>
+
+      <article class="card air">
+        <div class="card-head">
+          <h2>空气质量</h2>
+          <span id="aqiStandard" class="muted">US EPA AQI</span>
+        </div>
+        <div class="air-body">
+          <div class="aqi-block">
+            <p id="aqiValue" class="aqi">--</p>
+            <p id="aqiLevel" class="level">—</p>
+          </div>
+          <dl class="metrics" id="airMetrics"></dl>
+        </div>
+        <div class="scale" id="aqiScale" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <section class="card advice">
+      <div class="card-head">
+        <h2>空气质量与天气建议</h2>
+      </div>
+      <div id="advice" class="advice-body">
+        <p class="muted">拿到天气和空气质量数据后，这里会显示对应的健康与防护建议。</p>
+      </div>
+    </section>
+
+    <section class="card hourly">
+      <div class="card-head">
+        <h2>逐小时预报</h2>
+        <span id="hourlyNote" class="muted"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>时段</th>
+              <th>天气</th>
+              <th>温度</th>
+              <th>湿度</th>
+              <th>降水概率</th>
+              <th>PM2.5</th>
+              <th>AQI</th>
+            </tr>
+          </thead>
+          <tbody id="hourlyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>数据：DeskMon 台式机看板 <code>127.0.0.1:8777/weather</code>，不可用时回退 Open-Meteo 直连。</p>
+      <p id="updated" class="muted"></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

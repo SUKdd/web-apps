@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="A small house under a constellation of stars">
+  <rect width="1200" height="750" fill="#14171a"/>
+  <g stroke="#ffffff" stroke-opacity=".04">
+    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200M0 675h1200"/>
+    <path d="M75 0v750M150 0v750M225 0v750M300 0v750M375 0v750M450 0v750M525 0v750M600 0v750M675 0v750M750 0v750M825 0v750M900 0v750M975 0v750M1050 0v750M1125 0v750"/>
+  </g>
+
+  <g fill="none" stroke="#ffffff" stroke-opacity=".055">
+    <circle cx="930" cy="190" r="120"/>
+    <circle cx="930" cy="190" r="86"/>
+  </g>
+
+  <g font-family="Consolas, monospace" fill="#8b908b" font-size="12" letter-spacing="3">
+    <text x="112" y="112">PLAY IT AGAIN</text>
+    <text x="936" y="672" fill="#5f6560">OFFLINE / NO ADS</text>
+  </g>
+
+  <g fill="#d8d4cb">
+    <circle cx="222" cy="196" r="2.5"/>
+    <circle cx="318" cy="146" r="2"/>
+    <circle cx="386" cy="232" r="3"/>
+    <circle cx="470" cy="170" r="2.4"/>
+    <circle cx="536" cy="254" r="2"/>
+    <circle cx="610" cy="150" r="2.8"/>
+    <circle cx="696" cy="216" r="2.2"/>
+    <circle cx="760" cy="140" r="2"/>
+    <circle cx="824" cy="268" r="2.6"/>
+    <circle cx="272" cy="302" r="2"/>
+    <circle cx="388" cy="330" r="2.4"/>
+    <circle cx="660" cy="318" r="2"/>
+    <circle cx="742" cy="352" r="2.2"/>
+    <circle cx="520" cy="352" r="2"/>
+  </g>
+  <g stroke="#8b908b" stroke-opacity=".3" fill="none" stroke-width="1">
+    <path d="M222 196L318 146L386 232L470 170L610 150L696 216L760 140"/>
+    <path d="M536 254L610 150M536 254L470 170M610 150L660 318L742 352M660 318L536 254"/>
+  </g>
+
+  <g transform="translate(860 120)">
+    <path d="M0 0l16 54 54 16-54 16-16 54-16-54-54-16 54-16z" fill="#e8590c" opacity=".95"/>
+    <circle cx="0" cy="0" r="5" fill="#ffb08a"/>
+  </g>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M420 560l180-132 180 132"/>
+    <path d="M456 542v122h288V542"/>
+    <rect x="512" y="580" width="58" height="84"/>
+    <rect x="630" y="580" width="58" height="84"/>
+    <path d="M512 622h58M630 622h58"/>
+  </g>
+  <rect x="549" y="584" width="42" height="38" fill="#e8590c" fill-opacity=".85"/>
+  <rect x="667" y="584" width="42" height="38" fill="#e8590c" fill-opacity=".18"/>
+  <path d="M420 560l180-132 180 132" fill="none" stroke="#e8590c" stroke-opacity=".28" stroke-width="1" transform="translate(0 8)"/>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.4" stroke-opacity=".7">
+    <rect x="258" y="566" width="64" height="64"/>
+    <rect x="302" y="594" width="64" height="36"/>
+    <rect x="846" y="558" width="58" height="58"/>
+  </g>
+  <circle cx="858" cy="630" r="10" fill="none" stroke="#e8590c" stroke-width="1.4"/>
+
+  <g fill="#e8590c">
+    <rect x="110" y="632" width="36" height="2"/>
+    <circle cx="160" cy="633" r="3"/>
+  </g>
+</svg>

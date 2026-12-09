@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Three scattered timetable sources merging into one weekly grid">
+  <rect width="1200" height="750" fill="#14171a"/>
+  <g stroke="#ffffff" stroke-opacity=".045">
+    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200M0 675h1200"/>
+    <path d="M75 0v750M150 0v750M225 0v750M300 0v750M375 0v750M450 0v750M525 0v750M600 0v750M675 0v750M750 0v750M825 0v750M900 0v750M975 0v750M1050 0v750M1125 0v750"/>
+  </g>
+
+  <g font-family="Consolas, monospace" fill="#8b908b" font-size="12" letter-spacing="3">
+    <text x="96" y="112">SOURCE A / MAIN</text>
+    <text x="96" y="272">SOURCE B / LAB</text>
+    <text x="96" y="432">SOURCE C / EXAM</text>
+    <text x="1100" y="702" text-anchor="end" fill="#5f6560">ONE GRID · 20 WEEKS</text>
+  </g>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.4" stroke-opacity=".8">
+    <rect x="96" y="136" width="300" height="96" rx="3"/>
+    <rect x="96" y="296" width="300" height="96" rx="3"/>
+    <rect x="96" y="456" width="300" height="96" rx="3"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="10" fill="#798079">
+    <text x="116" y="164">1|0304|数字信号处理|崔炜|东1西503</text>
+    <text x="116" y="184">|1-3,6-8周[3-4节]|T||</text>
+    <text x="116" y="324">9|4|0708|频域采样定理|数字信号处理</text>
+    <text x="116" y="344">|东1教414|必做|2|1</text>
+    <text x="116" y="484">2026-12-23|15:30-17:30|DSP</text>
+    <text x="116" y="504">东1东402|闭卷笔试|120</text>
+  </g>
+  <g fill="#e8590c" fill-opacity=".75">
+    <rect x="116" y="200" width="46" height="2"/>
+    <rect x="116" y="360" width="30" height="2"/>
+    <rect x="116" y="520" width="38" height="2"/>
+  </g>
+
+  <g fill="none" stroke="#e8590c" stroke-width="2" stroke-opacity=".85">
+    <path d="M396 184C510 184 520 316 620 340" marker-end="url(#mergeArrow)"/>
+    <path d="M396 344h224" marker-end="url(#mergeArrow)"/>
+    <path d="M396 504C510 504 520 372 620 348" marker-end="url(#mergeArrow)"/>
+  </g>
+  <circle cx="626" cy="344" r="7" fill="none" stroke="#e8590c" stroke-width="1.6"/>
+  <circle cx="626" cy="344" r="2.5" fill="#e8590c"/>
+
+  <g fill="none" stroke="#b9bcb6" stroke-width="1.4">
+    <rect x="700" y="140" width="404" height="440" rx="3"/>
+    <path d="M700 196h404M700 252h404M700 308h404M700 364h404M700 420h404M700 476h404M700 532h404"/>
+    <path d="M772 140v440M844 140v440M916 140v440M988 140v440M1060 140v440"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="9" fill="#6f7670">
+    <text x="724" y="172">MON</text><text x="796" y="172">TUE</text><text x="868" y="172">WED</text>
+    <text x="940" y="172">THU</text><text x="1012" y="172">FRI</text><text x="1084" y="172">SAT</text>
+  </g>
+  <g fill="#e8590c">
+    <rect x="708" y="204" width="56" height="40" fill-opacity=".82"/>
+    <rect x="780" y="260" width="56" height="40" fill-opacity=".28"/>
+    <rect x="852" y="316" width="56" height="40" fill-opacity=".62"/>
+    <rect x="924" y="204" width="56" height="40" fill-opacity=".18"/>
+    <rect x="996" y="372" width="56" height="40" fill-opacity=".5"/>
+    <rect x="924" y="428" width="56" height="40" fill-opacity=".75"/>
+    <rect x="780" y="484" width="56" height="40" fill-opacity=".34"/>
+  </g>
+  <g fill="none" stroke="#f2efe8" stroke-opacity=".12">
+    <rect x="708" y="204" width="56" height="40"/>
+    <rect x="780" y="260" width="56" height="40"/>
+    <rect x="852" y="316" width="56" height="40"/>
+  </g>
+  <circle cx="1096" cy="160" r="4" fill="#e8590c"/>
+
+  <defs>
+    <marker id="mergeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e8590c"/>
+    </marker>
+  </defs>
+
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#e6e2da">
+    <text x="96" y="640">主课表、实验预约、考表</text>
+    <text x="700" y="640">同一周，同一张网格</text>
+  </g>
+  <g font-family="Consolas, monospace" font-size="10" fill="#8b908b" letter-spacing="1">
+    <text x="96" y="666">3 SOURCES → 68 ROWS + 12 LABS + 11 EXAMS</text>
+    <text x="700" y="666">NO FRAMEWORK · NO BUILD · NO BACKEND</text>
+  </g>
+</svg>

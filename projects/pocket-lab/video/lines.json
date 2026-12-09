@@ -1,0 +1,182 @@
+[
+  {
+    "scene": "intro",
+    "lines": [
+      {
+        "text": "这是我做的口袋实验室。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\intro\\1.wav",
+        "dur": 2.736
+      },
+      {
+        "text": "不用装软件，也不用插硬件，",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\intro\\2.wav",
+        "dur": 2.844
+      },
+      {
+        "text": "打开浏览器，就有一台能真正做实验的电子实验室。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\intro\\3.wav",
+        "dur": 5.472
+      }
+    ]
+  },
+  {
+    "scene": "scope",
+    "lines": [
+      {
+        "text": "默认是双通道示波器，内置四百四十赫兹正弦波。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\scope\\1.wav",
+        "dur": 5.292
+      },
+      {
+        "text": "频率、周期、峰峰值、有效值实时算出来。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\scope\\2.wav",
+        "dur": 4.824
+      },
+      {
+        "text": "调时基看细节，调电压档看幅度，",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\scope\\3.wav",
+        "dur": 3.456
+      },
+      {
+        "text": "触发电平一放，波形就稳住了。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\scope\\4.wav",
+        "dur": 3.42
+      }
+    ]
+  },
+  {
+    "scene": "real",
+    "lines": [
+      {
+        "text": "真机示波器按实验课的逻辑来。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\real\\1.wav",
+        "dur": 3.384
+      },
+      {
+        "text": "先把时基调密，让一屏塞满很多周期；",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\real\\2.wav",
+        "dur": 3.924
+      },
+      {
+        "text": "按 STOP 冻结整段深存储；",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\real\\3.wav",
+        "dur": 2.556
+      },
+      {
+        "text": "再把时基调疏，画面还是那一小段，所以不会重影。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\real\\4.wav",
+        "dur": 5.436
+      },
+      {
+        "text": "这是抓波形最常用的方法。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\real\\5.wav",
+        "dur": 2.916
+      }
+    ]
+  },
+  {
+    "scene": "spec",
+    "lines": [
+      {
+        "text": "切到频谱看频率成分；",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\spec\\1.wav",
+        "dur": 2.412
+      },
+      {
+        "text": "切到 XY 李萨如看两个声道的相位关系。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\spec\\2.wav",
+        "dur": 4.428
+      },
+      {
+        "text": "相位差九十度是一个圆，",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\spec\\3.wav",
+        "dur": 2.52
+      },
+      {
+        "text": "加一点差频，图形会慢慢转起来。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\spec\\4.wav",
+        "dur": 3.744
+      }
+    ]
+  },
+  {
+    "scene": "out",
+    "lines": [
+      {
+        "text": "电脑也能当信号源。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\out\\1.wav",
+        "dur": 2.412
+      },
+      {
+        "text": "耳机口输出两路信号，左声道接 CH1，右声道接 CH2，",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\out\\2.wav",
+        "dur": 6.084
+      },
+      {
+        "text": "接到真实示波器，就能看到同样的波形和李萨如图。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\out\\3.wav",
+        "dur": 5.328
+      }
+    ]
+  },
+  {
+    "scene": "proto",
+    "lines": [
+      {
+        "text": "通信协议模式把通信原理搬上屏幕。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\proto\\1.wav",
+        "dur": 4.068
+      },
+      {
+        "text": "串口一根线，起始位、八个数据位、停止位逐位发送；",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\proto\\2.wav",
+        "dur": 5.436
+      },
+      {
+        "text": "以太网看 4B5B 和 MLT-3，千兆是四对线同时收发；",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\proto\\3.wav",
+        "dur": 5.976
+      },
+      {
+        "text": "还有 HDMI、VGA、DisplayPort 的物理层波形，",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\proto\\4.wav",
+        "dur": 5.076
+      },
+      {
+        "text": "能暂停、单步看。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\proto\\5.wav",
+        "dur": 2.088
+      }
+    ]
+  },
+  {
+    "scene": "export",
+    "lines": [
+      {
+        "text": "做完实验，右上角一键导出记录。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\export\\1.wav",
+        "dur": 3.636
+      },
+      {
+        "text": "波形和测量数据都在一张图里，",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\export\\2.wav",
+        "dur": 3.168
+      },
+      {
+        "text": "直接贴进实验报告。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\export\\3.wav",
+        "dur": 2.232
+      }
+    ]
+  },
+  {
+    "scene": "outro",
+    "lines": [
+      {
+        "text": "口袋实验室，把实验室装进口袋里。",
+        "wav": "C:\\Users\\SKDD.I5-14600KF-SKDD\\Desktop\\workbuddy workspace\\pocket-lab-投稿\\video\\lines\\outro\\1.wav",
+        "dur": 3.96
+      }
+    ]
+  }
+]

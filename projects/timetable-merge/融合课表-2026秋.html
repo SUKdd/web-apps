@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杜城 · 2026-2027学年第1学期融合课表</title>
+<style>
+  :root{
+    --bg:#eef2f8; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --blue:#1d4ed8; --blue-bg:#eff6ff; --blue-soft:#dbeafe;
+    --orange:#ea580c; --orange-bg:#fff7ed; --orange-soft:#ffedd5;
+    --green:#15803d; --green-bg:#f0fdf4; --green-soft:#dcfce7;
+    --purple:#7c3aed; --purple-bg:#f5f3ff; --purple-soft:#ede9fe;
+    --navy:#081a33; --navy2:#0f3260;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(1100px 560px at 12% -12%, #dbeafe 0%, rgba(219,234,254,0) 58%),
+      radial-gradient(900px 480px at 102% -4%, #ffedd5 0%, rgba(255,237,213,0) 52%),
+      var(--bg);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .app{max-width:1460px;margin:0 auto;padding:24px 22px 44px}
+  .hero{
+    position:relative; overflow:hidden; border-radius:24px; padding:26px 30px;
+    background:linear-gradient(118deg,#07182e 0%,#0f3260 56%,#155089 100%);
+    color:#fff; box-shadow:0 20px 46px rgba(8,26,51,.28);
+  }
+  .hero::before{
+    content:""; position:absolute; right:-60px; top:-120px; width:460px; height:460px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.17),rgba(255,255,255,0) 66%);
+  }
+  .hero::after{
+    content:""; position:absolute; right:100px; bottom:-80px; width:300px; height:300px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .hero-top{position:relative; z-index:1; display:flex; justify-content:space-between; align-items:flex-start; gap:26px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:15px}
+  .crest{
+    width:50px;height:50px;border-radius:15px;flex:0 0 auto;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22);
+    display:grid;place-items:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .crest svg{width:34px;height:34px;display:block}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#93c5fd;font-weight:700}
+  h1{font-size:28px;line-height:1.2;margin:3px 0 4px;letter-spacing:-.02em;font-weight:800}
+  .hero-sub{font-size:12.5px;color:#cbd5e1;letter-spacing:.01em}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;vertical-align:6px;margin-left:10px;
+    font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#fed7aa;
+    background:rgba(234,88,12,.18);border:1px solid rgba(253,186,116,.42);
+    padding:3px 9px;border-radius:999px;
+  }
+  .pill i{width:6px;height:6px;border-radius:50%;background:#fb923c;display:block}
+  .student{
+    display:flex;align-items:center;gap:13px;padding:12px 16px;border-radius:16px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(6px);
+  }
+  .avatar{
+    width:42px;height:42px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(145deg,#60a5fa,#2563eb);font-weight:800;font-size:18px;
+    box-shadow:0 6px 16px rgba(37,99,235,.35);
+  }
+  .s-name{font-size:15px;font-weight:700;line-height:1.3}
+  .s-meta{font-size:11px;color:#cbd5e1;margin-top:2px;letter-spacing:.02em}
+  .week-badge{
+    margin-left:8px;padding-left:14px;border-left:1px solid rgba(255,255,255,.18);
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .week-badge b{font-size:17px;letter-spacing:-.01em}
+  .week-badge small{font-size:10px;color:#bfdbfe;white-space:nowrap}
+
+  .panel{
+    background:#fff;border:1px solid #e5ebf3;border-radius:18px;
+    box-shadow:0 8px 24px rgba(15,23,42,.05);
+  }
+  .toolbar{
+    margin-top:18px;padding:13px 15px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .week-nav{display:flex;align-items:center;gap:8px;flex:1 1 520px;min-width:0}
+  .navbtn{
+    width:32px;height:32px;flex:0 0 auto;border-radius:10px;border:1px solid #dbe3ee;
+    background:#f8fafc;color:#334155;font-size:20px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;transition:.18s ease;
+  }
+  .navbtn:hover:not(:disabled){background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;transform:translateY(-1px)}
+  .navbtn:disabled{opacity:.35;cursor:not-allowed}
+  .chips{display:flex;gap:5px;overflow-x:auto;padding:3px 2px;scrollbar-width:thin}
+  .chips::-webkit-scrollbar{height:4px}
+  .chips::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+  .chip{
+    position:relative;flex:0 0 auto;width:34px;height:30px;border-radius:9px;border:1px solid #e2e8f0;
+    background:#f8fafc;color:#475569;font-size:11.5px;font-weight:700;cursor:pointer;
+    font-variant-numeric:tabular-nums;transition:.16s ease;
+  }
+  .chip:hover{background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8}
+  .chip.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff;box-shadow:0 4px 10px rgba(29,78,216,.28)}
+  .chip .dot{
+    position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:#f97316;
+  }
+  .chip.active .dot{background:#fdba74}
+  .toolbar-side{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-left:auto}
+  .range{font-size:11.5px;color:#64748b;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .range b{color:#0f172a}
+  .toggle,.ghost{
+    height:32px;padding:0 12px;border-radius:10px;font-size:11.5px;font-weight:700;cursor:pointer;
+    border:1px solid #dbe3ee;background:#fff;color:#334155;transition:.16s ease;white-space:nowrap;
+  }
+  .toggle:hover,.ghost:hover{background:#f8fafc;border-color:#c7d2fe;color:#1d4ed8}
+  .toggle[aria-pressed="true"]{background:#fff7ed;border-color:#fdba74;color:#c2410c;box-shadow:0 3px 10px rgba(234,88,12,.12)}
+  .ghost{background:#0f172a;border-color:#0f172a;color:#fff}
+  .ghost:hover{background:#1e293b;border-color:#1e293b;color:#fff}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .stat{
+    position:relative;background:#fff;border:1px solid #e5ebf3;border-radius:15px;padding:14px 15px 13px;
+    box-shadow:0 5px 16px rgba(15,23,42,.04);overflow:hidden;
+  }
+  .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#cbd5e1}
+  .stat.s1::before{background:#3b82f6}.stat.s2::before{background:#f97316}
+  .stat.s3::before{background:#22c55e}.stat.s4::before{background:#8b5cf6}
+  .stat-label{font-size:10.5px;letter-spacing:.08em;color:#64748b;font-weight:700}
+  .stat-num{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stat.s2 .stat-num{color:#c2410c}.stat.s3 .stat-num{color:#15803d}
+  .stat-sub{font-size:10.5px;color:#94a3b8;margin-top:3px}
+
+  .grid-panel{margin-top:14px;padding:17px 17px 14px}
+  .panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .panel-head h2{font-size:16px;margin:0;letter-spacing:-.01em;font-weight:800}
+  .panel-head p{font-size:11px;color:#94a3b8;margin:3px 0 0;font-variant-numeric:tabular-nums}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:10.5px;color:#64748b}
+  .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .legend i{width:8px;height:8px;border-radius:3px;display:block}
+  .legend .l1{background:#3b82f6}.legend .l2{background:#f97316}
+  .legend .l3{background:#22c55e}.legend .l4{background:#8b5cf6}
+  .legend .l5{background:#fff;border:1px solid #fdba74;box-shadow:inset 0 0 0 2px #fff7ed}
+
+  .table-scroll{overflow-x:auto;border-radius:12px;scrollbar-width:thin}
+  .table-scroll::-webkit-scrollbar{height:7px}
+  .table-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:6px}
+  table{border-collapse:separate;border-spacing:6px}
+  #timetable{width:100%;min-width:1180px;table-layout:fixed}
+  #timetable thead th{
+    background:#f1f5f9;border:1px solid #e8eef7;border-radius:10px;
+    padding:9px 7px;font-size:11.5px;color:#334155;font-weight:800;letter-spacing:.02em;
+    position:sticky;top:0;z-index:3;
+  }
+  #timetable thead th .d-date{display:block;font-size:9.5px;color:#94a3b8;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+  #timetable thead th.today{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1;box-shadow:inset 0 0 0 1px #7dd3fc}
+  #timetable thead th.today .d-date{color:#0284c7}
+  #timetable th.time-col{width:92px}
+  #timetable td{
+    background:#fbfdff;border:1px solid #e8eef7;border-radius:10px;
+    vertical-align:top;padding:0;
+  }
+  #timetable td.today-col{background:#f4fbff;border-color:#bae6fd}
+  #timetable td.time-cell{
+    position:sticky;left:0;z-index:2;background:#f8fafc;
+    padding:9px 7px;text-align:center;
+  }
+  .time-label{font-size:11.5px;font-weight:800;color:#1e3a8a;line-height:1.3}
+  .time-sub{font-size:9.5px;color:#94a3b8;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cell{padding:6px;display:flex;flex-direction:column;gap:5px;min-height:105px}
+  .empty{flex:1;display:grid;place-items:center;color:#cbd5e1;font-size:14px;min-height:80px}
+  .multi{
+    align-self:flex-start;font-size:9px;font-weight:800;letter-spacing:.03em;color:#b45309;
+    background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:1px 5px;
+  }
+
+  .course{
+    position:relative;border-radius:9px;border-left:3px solid #cbd5e1;
+    padding:7px 8px 7px 9px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);
+    min-height:112px;display:flex;flex-direction:column;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .course:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,23,42,.09)}
+  .c-T{border-left-color:var(--blue);background:linear-gradient(180deg,#f9fbff,#eff6ff)}
+  .c-L{border-left-color:var(--orange);background:linear-gradient(180deg,#fffbf7,#fff7ed)}
+  .c-P{border-left-color:var(--green);background:linear-gradient(180deg,#f8fdfa,#f0fdf4)}
+  .c-S{border-left-color:var(--purple);background:linear-gradient(180deg,#fbfaff,#f5f3ff)}
+  .course.appt{box-shadow:0 2px 9px rgba(234,88,12,.13)}
+  .c-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+  .kbadge{font-size:9px;font-weight:800;letter-spacing:.08em;padding:1px 5px;border-radius:999px;white-space:nowrap}
+  .c-T .kbadge{background:var(--blue-soft);color:#1d4ed8}
+  .c-L .kbadge{background:var(--orange-soft);color:#c2410c}
+  .c-P .kbadge{background:var(--green-soft);color:#15803d}
+  .c-S .kbadge{background:var(--purple-soft);color:#6d28d9}
+  .c-week{font-size:9px;color:#94a3b8;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .c-name{font-size:12px;font-weight:800;line-height:1.32;letter-spacing:-.005em;word-break:break-word}
+  .c-meta{display:flex;flex-wrap:wrap;gap:2px 7px;font-size:10px;color:#475569;margin-top:3px;line-height:1.35}
+  .c-meta .room{color:#334155}
+  .c-meta .muted{color:#94a3b8}
+  .online{
+    display:inline-block;margin-top:4px;font-size:9px;font-weight:700;color:#0369a1;
+    background:#e0f2fe;border:1px solid #bae6fd;border-radius:5px;padding:0 5px;
+  }
+  .lab-line{
+    display:flex;flex-wrap:wrap;align-items:center;gap:3px;font-size:9.5px;color:#9a3412;
+    margin-top:4px;padding-top:4px;border-top:1px dashed rgba(234,88,12,.28);line-height:1.35;
+  }
+  .lab-line .lab-course{font-weight:700;color:#c2410c}
+  .lab-line .sep{color:#fdba74}
+  .booked{background:#dcfce7;color:#15803d;font-weight:800;padding:0 5px;border-radius:999px;white-space:nowrap}
+
+  .lab-panel{margin-top:14px;padding:17px}
+  .count{
+    display:inline-block;vertical-align:2px;margin-left:6px;font-size:10px;font-weight:800;
+    background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:1px 7px;
+  }
+  .lab-table{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-size:11px}
+  .lab-table thead th{
+    position:sticky;top:0;z-index:2;background:#f8fafc;color:#64748b;text-align:left;
+    font-size:9.5px;letter-spacing:.08em;font-weight:800;padding:9px 9px;border-bottom:1px solid #e2e8f0;
+    white-space:nowrap;
+  }
+  .lab-table tbody td{padding:9px;border-bottom:1px solid #f1f5f9;vertical-align:middle;color:#334155}
+  .lab-table tbody tr:last-child td{border-bottom:none}
+  .lab-table tbody tr.in-week{background:#fff8f2}
+  .lab-table tbody tr.current-week td:first-child{box-shadow:inset 3px 0 0 #ea580c}
+  .lab-table tbody tr:hover{background:#fafcff}
+  .wk{font-weight:800;color:#0f172a;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .past,.now{display:inline-block;margin-left:5px;font-size:8.5px;font-weight:800;padding:1px 4px;border-radius:4px;vertical-align:1px}
+  .past{background:#f1f5f9;color:#94a3b8}
+  .now{background:#ffedd5;color:#c2410c}
+  .lab-project{font-weight:700;color:#0f172a;line-height:1.35}
+  .lab-table small{display:block;color:#94a3b8;font-size:9px;margin-top:1px;font-variant-numeric:tabular-nums}
+  .type{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:5px;white-space:nowrap}
+  .type.must{background:#eff6ff;color:#1d4ed8}
+  .type.opt{background:#f8fafc;color:#64748b;border:1px solid #e2e8f0}
+  .status{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .status.pending{background:#fee2e2;color:#b91c1c}
+  .status.ok{background:#dcfce7;color:#15803d}
+
+  .notes{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:14px}
+  .note{
+    position:relative;background:#fff;border:1px solid #e5ebf3;border-radius:13px;
+    padding:13px 15px 13px 18px;box-shadow:0 4px 14px rgba(15,23,42,.035);
+  }
+  .note::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px;background:#cbd5e1}
+  .note.warn::before{background:#f97316}.note.info::before{background:#3b82f6}.note.ok::before{background:#22c55e}
+  .note h3{font-size:11.5px;margin:0 0 4px;font-weight:800;letter-spacing:.02em}
+  .note p{font-size:10.5px;line-height:1.65;color:#64748b;margin:0}
+  .note b{color:#334155}
+  footer{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin-top:20px;padding:0 4px;font-size:10px;color:#94a3b8;letter-spacing:.02em;
+  }
+  .empty-note{margin-top:10px;padding:14px;text-align:center;color:#94a3b8;font-size:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px}
+
+  @media (max-width:980px){
+    .app{padding:16px 12px 30px}
+    .hero{padding:20px 18px;border-radius:18px}
+    h1{font-size:23px}
+    .student{width:100%;justify-content:flex-start}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .toolbar{padding:11px}
+    .toolbar-side{width:100%;justify-content:flex-start}
+    .notes{grid-template-columns:1fr}
+    .grid-panel,.lab-panel{padding:13px 10px}
+  }
+  @media (max-width:560px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat-num{font-size:22px}
+    .week-badge{padding-left:10px}
+  }
+  @media print{
+    body{background:#fff}
+    .app{max-width:none;padding:0}
+    .toolbar,.legend,.ghost,.toggle,.empty-note,.hero .pill{display:none !important}
+    .hero{box-shadow:none;border-radius:0;padding:16px 20px}
+    .panel{box-shadow:none;border:1px solid #cbd5e1;border-radius:10px}
+    .table-scroll{overflow:visible}
+    #timetable{min-width:0}
+    .lab-table{min-width:0}
+    #timetable thead th{position:static}
+    tr,.course,.note{break-inside:avoid;page-break-inside:avoid}
+    .grid-panel{margin-top:8px}
+    .lab-panel{break-before:page;page-break-before:always}
+    @page{size:A3 landscape;margin:8mm}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M26 5 L38 29 L26 29 Z" fill="#ffffff" opacity=".95"/>
+            <path d="M22 12 L11 29 L22 29 Z" fill="#7dd3fc" opacity=".95"/>
+            <path d="M7 33 H41 L35 40 H13 Z" fill="#ffffff" opacity=".85"/>
+            <path d="M24 29 V40" stroke="#0f3260" stroke-width="1.2" opacity=".5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow">CUST · Academic Timetable</div>
+          <h1>个人融合课表<span class="pill"><i></i>实验课已并入</span></h1>
+          <div class="hero-sub">长春理工大学 · 教学信息一体化服务平台 · 2026-2027 学年第 1 学期</div>
+        </div>
+      </div>
+      <div class="student">
+        <div class="avatar">杜</div>
+        <div>
+          <div class="s-name">杜城</div>
+          <div class="s-meta">学号 240412240 · 班级 2404122</div>
+        </div>
+        <div class="week-badge">
+          <b>当前 · 第 9 教学周</b>
+          <small>2026-10-19 — 10-25</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel toolbar" aria-label="周次选择">
+    <div class="week-nav">
+      <button type="button" class="navbtn" id="prevWeek" aria-label="上一周">‹</button>
+      <div class="chips" id="weekChips"></div>
+      <button type="button" class="navbtn" id="nextWeek" aria-label="下一周">›</button>
+    </div>
+    <div class="toolbar-side">
+      <div class="range" id="weekRange"></div>
+      <button type="button" class="toggle" id="labsOnly" aria-pressed="false">只看实验课</button>
+      <button type="button" class="ghost" id="printBtn">打印 / 导出 PDF</button>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="本周概览">
+    <div class="stat s1">
+      <div class="stat-label">本周课次</div>
+      <div class="stat-num" id="statSessions">—</div>
+      <div class="stat-sub" id="statSessionsSub">按节次统计</div>
+    </div>
+    <div class="stat s2">
+      <div class="stat-label">本周实验</div>
+      <div class="stat-num" id="statLabs">—</div>
+      <div class="stat-sub" id="statLabsSub">含课内实验</div>
+    </div>
+    <div class="stat s3">
+      <div class="stat-label">已预约实验</div>
+      <div class="stat-num" id="statBooked">—</div>
+      <div class="stat-sub">实验预约 · 20261 学期</div>
+    </div>
+    <div class="stat s4">
+      <div class="stat-label">全学期课程</div>
+      <div class="stat-num" id="statCourses">—</div>
+      <div class="stat-sub">理论 / 实践 / 实验</div>
+    </div>
+  </section>
+
+  <section class="panel grid-panel">
+    <div class="panel-head">
+      <div>
+        <h2>周课表</h2>
+        <p id="gridSub">—</p>
+      </div>
+      <div class="legend" aria-label="课程类型图例">
+        <span><i class="l1"></i>理论</span>
+        <span><i class="l2"></i>实验</span>
+        <span><i class="l3"></i>实践</span>
+        <span><i class="l4"></i>体育</span>
+        <span><i class="l5"></i>预约实验</span>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table id="timetable">
+        <thead>
+          <tr id="dayHead">
+            <th class="time-col" scope="col">节次 / 时间</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty-note" id="emptyNote" hidden>本周没有实验课。</div>
+  </section>
+
+  <section class="panel lab-panel">
+    <div class="panel-head">
+      <div>
+        <h2>实验课安排<span class="count" id="labCount">12 次</span></h2>
+        <p>来自实验预约系统 · 数字信号处理 + 电磁场与电磁波 · 橙色行对应当前选择周次</p>
+      </div>
+      <div class="legend">
+        <span><i class="l2"></i>预约实验</span>
+        <span>必做 / 选做</span>
+        <span>状态</span>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="lab-table">
+        <thead>
+          <tr>
+            <th scope="col">周次</th>
+            <th scope="col">星期</th>
+            <th scope="col">节次</th>
+            <th scope="col">实验项目</th>
+            <th scope="col">所属课程</th>
+            <th scope="col">地点</th>
+            <th scope="col">类型</th>
+            <th scope="col">状态</th>
+          </tr>
+        </thead>
+        <tbody id="labBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="notes">
+    <article class="note info">
+      <h3>融合方式</h3>
+      <p>把主页主课表（<b>69 条</b>教学安排）与实验预约系统（<b>12 次</b>实验）按周次、星期、节次合并。实验课统一用橙色标识，预约实验额外标注所属课程与「已预约」。</p>
+    </article>
+    <article class="note warn">
+      <h3>为什么页面上看不到实验</h3>
+      <p>实验预约页选择「数字信号处理 / 电磁场与电磁波」后，<b>实验项目下拉为空</b>（接口返回 0 条），所以看不到可预约的项目；但「申请记录」里已有本学期 12 条预约。本课表中的 12 次实验就是按这些记录合并的。</p>
+    </article>
+    <article class="note ok">
+      <h3>预约状态</h3>
+      <p>实验预约系统「申请记录」显示 20261 学期共 <b>12 条</b>：数字信号处理 8 次、电磁场与电磁波 4 次，<b>均已预约</b>。第 8 周《频域采样定理》已经结束。</p>
+    </article>
+    <article class="note info">
+      <h3>同时段提醒</h3>
+      <p>第 9 周周四 5-6 节（Linux / 复变函数）与周四 7-8 节（数字信号处理 / FFT 实验）在原系统数据中重叠，格子右上角已标「同时段」。卡片大小只用于排版，<b>不代表课时长短</b>；同格多张卡只表示同一时段并行。数据源本身如此，建议与老师确认实际安排。</p>
+    </article>
+  </section>
+
+  <footer>
+    <span>数据来源：长春理工大学教学信息一体化服务平台 · 主课表 + 实验预约</span>
+    <span>快照时间：2026-10-20 · 第 9 周为 2026-10-19 至 10-25</span>
+  </footer>
+</div>
+
+<script>
+const MAIN_RAW = `1|0102|数字系统课程设计|杨光、鞠明池|东1教607[实践]|18-19周[1-8节]|P||
+1|0304|数字化测量技术|鞠明池|东2教212[理论]|1-12周[3-4节]|T||
+1|0304|数字系统课程设计|杨光、鞠明池|东1教607[实践]|18-19周[1-8节]|P||
+1|0506|弱信号检测|陈广秋|东2教212[理论]|1-3,6-12周[5-6节]|T||
+1|0506|数字系统课程设计|杨光、鞠明池|东1教607[实践]|18-19周[1-8节]|P||
+1|0506|音频信号分析及处理（1）||东1教414|13周[5-6节]|L|数字信号处理~必做|
+1|0506|音频信号分析及处理（2）||东1教414|14周[5-6节]|L|数字信号处理~必做|
+1|0506|音频信号分析及处理（3）||东1教414|15周[5-6节]|L|数字信号处理~必做|
+1|0506|音频信号分析及处理（4）||东1教414|16周[5-6节]|L|数字信号处理~必做|
+1|0708|学术前沿讲座|王英志|东1东201[理论]|1周[7-8节]|T||
+1|0708|学术前沿讲座|刘智|东1东201[理论]|2-4,6-7周[7-8节]|T||
+1|0708|数字信号处理|崔炜|东1西503[理论]|9-11周[7-8节]|T||混合教学
+1|0708|数字信号处理|崔炜|东1西503[理论]|12-16周[7-8节]|T||
+1|0708|数字系统课程设计|杨光、鞠明池|东1教607[实践]|18-19周[1-8节]|P||
+2|0102|电磁场与电磁波|赵爽|东1西103[理论]|1-16周[1-2节]|T||
+2|0102|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+2|0304|控制工程基础|白端元|东2教208[理论]|1-16周[3-4节]|T||
+2|0304|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+2|0506|通信原理|朴燕|东1东302[理论]|1-10周[5-6节]|T||
+2|0506|弱信号检测|陈广秋|东2教212[理论]|11周[5-6节]|T||
+2|0506|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+2|0708|数字系统设计及仿真|才华|东1教607[实验]|7-12周[7-8节]|L||
+2|0708|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+2|0910|检测技术及传感器|张勇|东2教208[理论]|5周[9-10节]|T||
+2|0910|弱信号检测|陈广秋|东1教715[实验]|9-12周[9-10节]|L||
+3|0102|数字系统设计及仿真|才华|东1西103[理论]|1-12周[1-2节]|T||
+3|0102|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+3|0304|数字信号处理|崔炜|东1西503[理论]|4-5周[3-4节]|T||混合教学
+3|0304|数字信号处理|崔炜|东1西503[理论]|1-3,6-8周[3-4节]|T||
+3|0304|数字化测量技术|鞠明池|东2教212[理论]|9-12周[3-4节]|T||
+3|0304|Linux 操作系统|初伟|东1东302[理论]|13周[3-4节]|T||
+3|0304|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+3|0506|学术前沿讲座|刘智|东1东201[理论]|10周[5-6节]|T||
+3|0506|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+3|0708|学术前沿讲座|刘智|东1东201[理论]|9周[7-8节]|T||
+3|0708|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+3|0910|通信原理|姜秀丽、焦少文|东1教710[实验]|8-11周[9-10节]|L||
+3|1112|通信原理|姜秀丽、焦少文|东1教710[实验]|8-11周[11-12节]|L||
+4|0102|弱信号检测|陈广秋|东2教212[理论]|5-8周[1-2节]|T||
+4|0102|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+4|0102|电磁波参量的测量|蔡立娟|东1教511|9周[1-2节]|L|电磁场与电磁波~必做|
+4|0102|均匀无耗媒质参量的研究|蔡立娟|东1教511|11周[1-2节]|L|电磁场与电磁波~必做|
+4|0304|检测技术及传感器|张勇|东2教203[理论]|1-12周[3-4节]|T||
+4|0304|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+4|0304|电磁波的极化|蔡立娟|东1教511|13周[3-4节]|L|电磁场与电磁波~必做|
+4|0304|球形载流线圈的场分布与自感|蔡立娟|东1教511|15周[3-4节]|L|电磁场与电磁波~必做|
+4|0506|Linux 操作系统|初伟|东1东302[理论]|1-3,5-12周[5-6节]|T||
+4|0506|复变函数与积分变换|李林园|东1西102[理论]|3-18周[5-6节]|T||
+4|0506|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+4|0708|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+4|0708|频域采样定理||东1教414|8周[7-8节]|L|数字信号处理~必做|
+4|0708|基于FFT谱分析中的误差分析及处理||东1教414|9周[7-8节]|L|数字信号处理~必做|
+4|0910|Linux 操作系统|初伟|东1教602[实验]|5-8周[9-10节]|L||
+4|0910|数字系统零极点分布对系统频率特性的影响||东1教414|10周[9-10节]|L|数字信号处理~必做|
+4|0910|数字滤波器的设计||东1教414|11周[9-10节]|L|数字信号处理~必做|
+5|0102|数字化测量技术|鞠明池|东1教724[实验]|9-12周[1-2节]|L||
+5|0102|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+5|0304|通信原理|臧景峰|东1东101[理论]|7周[3-4节]|T||
+5|0304|通信原理|朴燕|东1东101[理论]|1-6,8-10周[3-4节]|T||
+5|0304|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+5|0506|排球|戴艳艳|南区体育馆三楼排球馆1[理论]|1-10周[5-6节]|S||
+5|0506|弱信号检测|陈广秋|东2教212[理论]|11周[5-6节]|T||
+5|0506|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+5|0708|检测技术及传感器|张勇|东2教208[理论]|1-2,4周[7-8节]|T||
+5|0708|检测技术及传感器|张勇|东1教728[实验]|5-12周[7-8节]|L||
+5|0708|数字系统课程设计|杨光、鞠明池|[实践]|18-19周[1-8节]|P||
+6|0506|概率论与数理统计（理工）|吴秀兰|研501阶[理论]|2-9周[5-8节]|T||
+6|0708|概率论与数理统计（理工）|吴秀兰|研501阶[理论]|2-9周[5-8节]|T||
+6|0910|数字系统设计及仿真|才华|东1教607[实验]|7-12周[9-10节]|L||`;
+
+const LAB_RAW = `10|4|0910|数字系统零极点分布对系统频率特性的影响|数字信号处理|东1教414|必做|2|1
+11|4|0102|均匀无耗媒质参量的研究|电磁场与电磁波|东1教511|必做|2|1
+11|4|0910|数字滤波器的设计|数字信号处理|东1教414|必做|2|1
+13|1|0506|音频信号分析及处理（1）|数字信号处理|东1教414|必做|2|1
+13|4|0304|电磁波的极化|电磁场与电磁波|东1教511|必做|2|1
+14|1|0506|音频信号分析及处理（2）|数字信号处理|东1教414|必做|2|1
+15|1|0506|音频信号分析及处理（3）|数字信号处理|东1教414|必做|2|1
+15|4|0304|球形载流线圈的场分布与自感|电磁场与电磁波|东1教511|必做|2|1
+16|1|0506|音频信号分析及处理（4）|数字信号处理|东1教414|必做|2|1
+8|4|0708|频域采样定理|数字信号处理|东1教414|必做|2|1
+9|4|0102|电磁波参量的测量|电磁场与电磁波|东1教511|必做|2|1
+9|4|0708|基于FFT谱分析中的误差分析及处理|数字信号处理|东1教414|必做|2|1`;
+
+const KIND = { T:'理论', L:'实验', P:'实践', S:'体育' };
+const KIND_ORDER = { L:0, T:1, P:2, S:3 };
+const DAY_NAMES = ['周一','周二','周三','周四','周五','周六','周日'];
+const DAY_FULL = ['星期一','星期二','星期三','星期四','星期五','星期六','星期日'];
+const PERIODS = [
+  { p:'0102', label:'第1-2节', time:'08:00–09:35' },
+  { p:'0304', label:'第3-4节', time:'10:05–11:40' },
+  { p:'0506', label:'第5-6节', time:'13:30–15:05' },
+  { p:'0708', label:'第7-8节', time:'15:35–17:10' },
+  { p:'0910', label:'第9-10节', time:'18:00–19:35' },
+  { p:'1112', label:'第11-12节', time:'19:45–21:20' }
+];
+const SEC_TIME = Object.fromEntries(PERIODS.map(x => [x.p, x.time]));
+const WEEK1 = Date.UTC(2026, 7, 24);
+const CURRENT_WEEK = 9;
+const TOTAL_WEEKS = 20;
+const DAY_MS = 86400000;
+
+function parseWeeks(w) {
+  const raw = String(w || '').split('[')[0].replace('周','');
+  const set = new Set();
+  for (const part of raw.split(',')) {
+    if (!part) continue;
+    if (part.includes('-')) {
+      const [a, b] = part.split('-').map(Number);
+      if (a <= b) for (let i = a; i <= b; i++) set.add(i);
+    } else {
+      const n = Number(part);
+      if (n) set.add(n);
+    }
+  }
+  return [...set];
+}
+
+const MAIN = MAIN_RAW.trim().split('\n').map(line => {
+  const p = line.split('|');
+  return {
+    d: +p[0], p: p[1], c: p[2], t: p[3] || '', r: p[4] || '', w: p[5] || '',
+    k: p[6] || 'T',
+    lab: p[7] ? p[7].split('~') : null,
+    online: p[8] || '',
+    weekList: parseWeeks(p[5])
+  };
+});
+
+const LABS = LAB_RAW.trim().split('\n').map(line => {
+  const p = line.split('|');
+  return { week:+p[0], d:+p[1], sec:p[2], project:p[3], course:p[4], room:p[5], type:p[6], hours:+p[7], booked:p[8] === '1' };
+});
+
+const state = { week: CURRENT_WEEK, labsOnly: false };
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
+function cleanRoom(r) { return String(r || '').replace(/\[(理论|实验|实践)\]/g, '').trim(); }
+function weekMonday(n) { return WEEK1 + (n - 1) * 7 * DAY_MS; }
+function fmtDate(ms) {
+  const d = new Date(ms);
+  return (d.getUTCMonth() + 1) + '/' + d.getUTCDate();
+}
+function fmtCn(ms) {
+  const d = new Date(ms);
+  return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日';
+}
+function rangeText(n) {
+  const m = weekMonday(n);
+  return '第 <b>' + n + '</b> 周 · ' + fmtCn(m) + ' — ' + fmtCn(m + 6 * DAY_MS);
+}
+function todayUTC() {
+  const d = new Date();
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+function renderChips() {
+  const wrap = document.getElementById('weekChips');
+  let html = '';
+  for (let i = 1; i <= TOTAL_WEEKS; i++) {
+    html += '<button type="button" class="chip' + (i === state.week ? ' active' : '') + '" data-week="' + i + '" aria-label="第' + i + '周">' + i + (i === CURRENT_WEEK ? '<span class="dot"></span>' : '') + '</button>';
+  }
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => selectWeek(+btn.dataset.week));
+  });
+}
+
+function renderHead() {
+  const monday = weekMonday(state.week);
+  const today = todayUTC();
+  let html = '<th class="time-col" scope="col">节次 / 时间</th>';
+  for (let i = 0; i < 7; i++) {
+    const ms = monday + i * DAY_MS;
+    html += '<th class="' + (ms === today ? 'today' : '') + '" scope="col">' + DAY_NAMES[i] + '<span class="d-date">' + fmtDate(ms) + '</span></th>';
+  }
+  document.getElementById('dayHead').innerHTML = html;
+}
+
+function card(e) {
+  const kind = KIND[e.k] || '理论';
+  const room = cleanRoom(e.r);
+  const meta = [];
+  if (e.t) meta.push('<span class="teacher">' + esc(e.t) + '</span>');
+  if (room) meta.push('<span class="room">' + esc(room) + '</span>');
+  else if (e.k === 'P') meta.push('<span class="room muted">地点待定</span>');
+  let extra = '';
+  if (e.lab) {
+    extra = '<div class="lab-line"><span class="lab-course">' + esc(e.lab[0]) + '</span><span class="sep">·</span><span>' + esc(e.lab[1]) + '</span><span class="sep">·</span><span class="booked">已预约</span></div>';
+  } else if (e.k === 'L') {
+    extra = '<div class="lab-line"><span class="lab-course">已排实验课</span></div>';
+  }
+  if (e.online) extra += '<span class="online">' + esc(e.online) + '</span>';
+  return '<div class="course c-' + e.k + (e.lab ? ' appt' : '') + '">' +
+    '<div class="c-top"><span class="kbadge">' + kind + '</span><span class="c-week">' + esc(String(e.w).split('[')[0]) + '</span></div>' +
+    '<div class="c-name">' + esc(e.c) + '</div>' +
+    '<div class="c-meta">' + meta.join('') + '</div>' + extra + '</div>';
+}
+
+function renderGrid() {
+  const monday = weekMonday(state.week);
+  const today = todayUTC();
+  const rows = PERIODS.map(period => {
+    const cells = DAY_NAMES.map((_, idx) => {
+      const day = idx + 1;
+      let items = MAIN.filter(e => e.d === day && e.p === period.p && e.weekList.includes(state.week));
+      if (state.labsOnly) items = items.filter(e => e.k === 'L');
+      items.sort((a, b) => (KIND_ORDER[a.k] - KIND_ORDER[b.k]) || a.c.localeCompare(b.c, 'zh'));
+      const isToday = (monday + idx * DAY_MS) === today;
+      const multi = items.length > 1 ? '<div class="multi">同时段 ' + items.length + ' 项</div>' : '';
+      const body = items.length ? items.map(card).join('') : '<div class="empty">—</div>';
+      return '<td class="' + (isToday ? 'today-col' : '') + '"><div class="cell">' + multi + body + '</div></td>';
+    }).join('');
+    return '<tr><td class="time-cell"><div class="time-label">' + period.label + '</div><div class="time-sub">' + period.time + '</div></td>' + cells + '</tr>';
+  }).join('');
+  document.getElementById('tbody').innerHTML = rows;
+}
+
+function renderStats() {
+  const entries = MAIN.filter(e => e.weekList.includes(state.week));
+  const labs = entries.filter(e => e.k === 'L');
+  const appt = labs.filter(e => e.lab);
+  const booked = LABS.filter(l => l.booked).length;
+  const courses = new Set(MAIN.filter(e => !e.lab).map(e => e.c)).size;
+  document.getElementById('statSessions').textContent = entries.length;
+  document.getElementById('statSessionsSub').textContent = '理论 ' + entries.filter(e => e.k === 'T').length + ' · 实践 ' + entries.filter(e => e.k === 'P').length + ' · 体育 ' + entries.filter(e => e.k === 'S').length;
+  document.getElementById('statLabs').textContent = labs.length;
+  document.getElementById('statLabsSub').textContent = '其中预约实验 ' + appt.length + ' 次';
+  document.getElementById('statBooked').textContent = booked;
+  document.getElementById('statCourses').textContent = courses;
+}
+
+function renderLabs() {
+  const sorted = [...LABS].sort((a, b) => a.week - b.week || a.d - b.d || a.sec.localeCompare(b.sec));
+  document.getElementById('labBody').innerHTML = sorted.map(l => {
+    const cls = (l.week === state.week ? 'in-week' : '') + (l.week === CURRENT_WEEK ? ' current-week' : '');
+    const wkTag = l.week < CURRENT_WEEK ? '<span class="past">已结束</span>' : (l.week === CURRENT_WEEK ? '<span class="now">本周</span>' : '');
+    return '<tr class="' + cls + '">' +
+      '<td><span class="wk">第' + l.week + '周</span>' + wkTag + '</td>' +
+      '<td>' + DAY_FULL[l.d - 1] + '</td>' +
+      '<td>' + SEC_TIME[l.sec] + '<small>' + l.sec.slice(0,2) + '-' + l.sec.slice(2) + ' 节</small></td>' +
+      '<td class="lab-project">' + esc(l.project) + '</td>' +
+      '<td>' + esc(l.course) + '</td>' +
+      '<td>' + esc(l.room) + '</td>' +
+      '<td><span class="type ' + (l.type === '必做' ? 'must' : 'opt') + '">' + esc(l.type) + '</span></td>' +
+      '<td><span class="status ' + (l.booked ? 'ok' : 'pending') + '">' + (l.booked ? '已预约' : '未预约') + '</span></td>' +
+      '</tr>';
+  }).join('');
+  document.getElementById('labCount').textContent = LABS.length + ' 次';
+}
+
+function render() {
+  document.getElementById('weekRange').innerHTML = rangeText(state.week);
+  document.getElementById('gridSub').textContent = '第 ' + state.week + ' 周 · ' + fmtCn(weekMonday(state.week)) + ' — ' + fmtCn(weekMonday(state.week) + 6 * DAY_MS);
+  document.getElementById('labsOnly').setAttribute('aria-pressed', state.labsOnly ? 'true' : 'false');
+  document.getElementById('prevWeek').disabled = state.week <= 1;
+  document.getElementById('nextWeek').disabled = state.week >= TOTAL_WEEKS;
+  const hasLabsThisWeek = MAIN.some(e => e.k === 'L' && e.weekList.includes(state.week));
+  document.getElementById('emptyNote').hidden = !(state.labsOnly && !hasLabsThisWeek);
+  renderHead();
+  renderStats();
+  renderGrid();
+  renderLabs();
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.classList.toggle('active', +chip.dataset.week === state.week);
+  });
+}
+
+function selectWeek(n) {
+  if (n < 1 || n > TOTAL_WEEKS) return;
+  state.week = n;
+  render();
+  const active = document.querySelector('.chip.active');
+  if (active) active.scrollIntoView({ block:'nearest', inline:'center' });
+}
+
+function init() {
+  renderChips();
+  render();
+  document.getElementById('prevWeek').addEventListener('click', () => selectWeek(state.week - 1));
+  document.getElementById('nextWeek').addEventListener('click', () => selectWeek(state.week + 1));
+  document.getElementById('labsOnly').addEventListener('click', () => {
+    state.labsOnly = !state.labsOnly;
+    render();
+  });
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  const active = document.querySelector('.chip.active');
+  if (active) active.scrollIntoView({ block:'nearest', inline:'center' });
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sukdd-notes-8ywbx4bd85k.qoder.website/sitemap.xml
