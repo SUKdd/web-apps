@@ -1,0 +1,350 @@
+[
+  {
+    "id": "m049",
+    "datetime": "09-28 16:36",
+    "duration": "17分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "失败",
+    "score": "23:38",
+    "economy": "54.8K:63.7K",
+    "bans": [],
+    "hero": "马可波罗",
+    "kda": "2/9/5",
+    "rating": 4.9,
+    "allies": [
+      {"name": "SKdd", "hero": "马可波罗", "kda": "2/9/5", "score": 4.9, "badge": ""},
+      {"name": "我是黄小花哇", "hero": "姜子牙", "kda": "3/4/7", "score": 6.4, "badge": ""},
+      {"name": "我是你陈爸", "hero": "海月", "kda": "2/6/4", "score": 5.8, "badge": ""},
+      {"name": "烟雨丶轻抚", "hero": "典韦", "kda": "13/10/4", "score": 11.9, "badge": "银牌打野+MVP"},
+      {"name": "月影の诸葛", "hero": "敖隐", "kda": "3/9/4", "score": 7.0, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "汉寿亭夜雨", "hero": "宫本武藏", "kda": "11/2/6", "score": 10.8, "badge": "银牌打野"},
+      {"name": "天下第二坑T", "hero": "司马懿", "kda": "1/5/8", "score": 6.7, "badge": ""},
+      {"name": "相遇有缘人浩", "hero": "孙膑", "kda": "2/6/24", "score": 10.6, "badge": "银牌游走"},
+      {"name": "/ze公", "hero": "小乔", "kda": "6/6/8", "score": 7.9, "badge": ""},
+      {"name": "补号、", "hero": "公孙离", "kda": "18/4/7", "score": 12.5, "badge": "金牌发育路+MVP"}
+    ],
+    "notes": "禁用英雄未能识别；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m050",
+    "datetime": "09-28 15:25",
+    "duration": "20分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "胜利",
+    "score": "30:24",
+    "economy": "62.5K:65.1K",
+    "bans": [],
+    "hero": "猪八戒",
+    "kda": "4/6/8",
+    "rating": 6.7,
+    "allies": [
+      {"name": "SKdd", "hero": "猪八戒", "kda": "4/6/8", "score": 6.7, "badge": ""},
+      {"name": "SHURA嘎嘣", "hero": "曜", "kda": "3/3/11", "score": 5.3, "badge": ""},
+      {"name": "溪风碧水123", "hero": "姜子牙", "kda": "0/2/17", "score": 5.9, "badge": ""},
+      {"name": "宁航宇翔", "hero": "吕布", "kda": "16/8/2", "score": 12.6, "badge": "金牌对抗路+MVP"},
+      {"name": "@偷睡漏睡", "hero": "米莱狄", "kda": "7/5/8", "score": 9.5, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "孤狼旅行", "hero": "孙悟空", "kda": "7/7/2", "score": 7.0, "badge": ""},
+      {"name": "优雅的莉梨", "hero": "貂蝉", "kda": "2/8/14", "score": 8.1, "badge": ""},
+      {"name": "幻腿望肺首", "hero": "夏侯惇", "kda": "5/6/8", "score": 10.9, "badge": "银牌对抗路+MVP"},
+      {"name": "青岛市北肠粉", "hero": "后羿", "kda": "7/3/6", "score": 8.4, "badge": ""},
+      {"name": "羽仙动了杀心", "hero": "李白", "kda": "3/6/13", "score": 7.8, "badge": ""}
+    ],
+    "notes": "禁用英雄未能识别；系统标注翻盘局；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m051",
+    "datetime": "09-28 15:02",
+    "duration": "11分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "胜利",
+    "score": "20:14",
+    "economy": "39.8K:35.1K",
+    "bans": [],
+    "hero": "少司缘",
+    "kda": "2/1/4",
+    "rating": 7.5,
+    "allies": [
+      {"name": "SKdd", "hero": "少司缘", "kda": "2/1/4", "score": 7.5, "badge": ""},
+      {"name": "卧龙海湾", "hero": "黄忠", "kda": "4/3/3", "score": 6.8, "badge": ""},
+      {"name": "对面野王菜，", "hero": "米莱狄", "kda": "2/3/11", "score": 9.0, "badge": ""},
+      {"name": "零点差四E", "hero": "未知", "kda": "9/3/3", "score": 9.6, "badge": "MVP"},
+      {"name": "WXY~~乖乖", "hero": "大乔", "kda": "3/4/11", "score": 9.2, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "凿石问道", "hero": "芈月", "kda": "3/8/3", "score": 7.5, "badge": ""},
+      {"name": "马跃书海游", "hero": "孙膑", "kda": "0/3/6", "score": 5.8, "badge": ""},
+      {"name": "铁骨柔情录", "hero": "曹操", "kda": "3/4/3", "score": 7.8, "badge": ""},
+      {"name": "逗趣逗趣熊", "hero": "程咬金", "kda": "2/4/0", "score": 4.5, "badge": ""},
+      {"name": "晚安告示牌(", "hero": "艾琳", "kda": "6/1/2", "score": 8.2, "badge": "MVP"}
+    ],
+    "notes": "禁用英雄未能识别；零点差四E英雄头像无法识别；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m052",
+    "datetime": "09-28 14:28",
+    "duration": "22分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "失败",
+    "score": "26:38",
+    "economy": "68.7K:74.4K",
+    "bans": [],
+    "hero": "猪八戒",
+    "kda": "1/7/7",
+    "rating": 5.8,
+    "allies": [
+      {"name": "SKdd", "hero": "猪八戒", "kda": "1/7/7", "score": 5.8, "badge": ""},
+      {"name": "逍遥～作", "hero": "大乔", "kda": "5/7/12", "score": 10.0, "badge": "铜牌中路+MVP"},
+      {"name": "坑神.pan.ta", "hero": "瑶", "kda": "3/5/17", "score": 7.8, "badge": ""},
+      {"name": "专业坑游戏", "hero": "后羿", "kda": "12/7/6", "score": 9.4, "badge": ""},
+      {"name": "凤梨酥酥呀", "hero": "露娜", "kda": "5/12/6", "score": 8.1, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "金枪揽星河", "hero": "雅典娜", "kda": "9/7/7", "score": 7.2, "badge": ""},
+      {"name": "张漂亮温柔", "hero": "貂蝉", "kda": "5/6/16", "score": 10.4, "badge": "银牌中路"},
+      {"name": "&1狼道1&", "hero": "敖隐", "kda": "11/5/7", "score": 8.7, "badge": ""},
+      {"name": "肉炒鹿茸菇", "hero": "姜子牙", "kda": "4/3/24", "score": 11.7, "badge": "金牌游走"},
+      {"name": "有火跟前就撒", "hero": "亚瑟", "kda": "9/5/17", "score": 14.3, "badge": "金牌对抗路+MVP"}
+    ],
+    "notes": "禁用英雄未能识别；d1/d2衔接处玩家行被系统通知横幅部分遮挡但数据完整；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m053",
+    "datetime": "09-28 13:53",
+    "duration": "17分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "失败",
+    "score": "30:38",
+    "economy": "56.3K:60.5K",
+    "bans": [],
+    "hero": "少司缘",
+    "kda": "4/9/6",
+    "rating": 7.5,
+    "allies": [
+      {"name": "SKdd", "hero": "少司缘", "kda": "4/9/6", "score": 7.5, "badge": ""},
+      {"name": "！体验改名卡", "hero": "李元芳", "kda": "8/5/5", "score": 7.2, "badge": ""},
+      {"name": "公主八歲半♪", "hero": "阿古朵", "kda": "1/6/14", "score": 7.4, "badge": ""},
+      {"name": "箫声独采心寒", "hero": "甄姬", "kda": "3/9/9", "score": 7.6, "badge": ""},
+      {"name": "12645797334", "hero": "后羿", "kda": "14/9/6", "score": 11.5, "badge": "银牌发育路+MVP"}
+    ],
+    "enemies": [
+      {"name": "y0dTuRZ1gLgm", "hero": "未知", "kda": "16/6/5", "score": 10.2, "badge": "铜牌发育路"},
+      {"name": "2号红烧肉", "hero": "盾山", "kda": "1/10/13", "score": 6.3, "badge": ""},
+      {"name": "小龙虾拌面&", "hero": "貂蝉", "kda": "6/5/14", "score": 11.1, "badge": "银牌中路+MVP"},
+      {"name": "YY斤斤计较紧", "hero": "敖隐", "kda": "4/6/8", "score": 7.5, "badge": ""},
+      {"name": "Ncssbyou", "hero": "马超", "kda": "11/3/10", "score": 10.9, "badge": "银牌打野"}
+    ],
+    "notes": "禁用英雄未能识别；y0dTuRZ1gLgm英雄头像无法识别；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m054",
+    "datetime": "09-28 11:02",
+    "duration": "18分钟",
+    "mode": "排位赛",
+    "party": "双排",
+    "result": "失败",
+    "score": "35:37",
+    "economy": "59.7K:66.8K",
+    "bans": [],
+    "hero": "大司命",
+    "kda": "2/11/10",
+    "rating": 6.2,
+    "allies": [
+      {"name": "SKdd", "hero": "大司命", "kda": "2/11/10", "score": 6.2, "badge": ""},
+      {"name": "踹你就像玩", "hero": "孙悟空", "kda": "9/9/4", "score": 7.6, "badge": ""},
+      {"name": "邱你别急了、", "hero": "伽罗", "kda": "14/3/11", "score": 12.0, "badge": "银牌发育路+MVP"},
+      {"name": "%江湖过客", "hero": "姜子牙", "kda": "4/8/11", "score": 7.1, "badge": ""},
+      {"name": "偏爱独份", "hero": "未知", "kda": "6/6/10", "score": 9.4, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "串杛", "hero": "孙策", "kda": "5/11/13", "score": 8.8, "badge": ""},
+      {"name": "ria玉", "hero": "后羿", "kda": "9/7/12", "score": 9.4, "badge": ""},
+      {"name": "泉水指挥官WW", "hero": "米莱狄", "kda": "10/4/8", "score": 10.7, "badge": "银牌中路+MVP"},
+      {"name": "，", "hero": "牛魔", "kda": "10/8/8", "score": 8.6, "badge": ""},
+      {"name": "喂鸭K", "hero": "露娜", "kda": "3/5/8", "score": 6.7, "badge": ""}
+    ],
+    "notes": "禁用英雄未能识别；偏爱独份英雄头像无法识别；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m055",
+    "datetime": "09-28 10:45",
+    "duration": "13分钟",
+    "mode": "排位赛",
+    "party": "双排",
+    "result": "胜利",
+    "score": "29:21",
+    "economy": "47.5K:42.8K",
+    "bans": [],
+    "hero": "少司缘",
+    "kda": "1/4/3",
+    "rating": 6.0,
+    "allies": [
+      {"name": "SKdd", "hero": "少司缘", "kda": "1/4/3", "score": 6.0, "badge": ""},
+      {"name": "踹你就像玩", "hero": "孙悟空", "kda": "9/2/5", "score": 10.1, "badge": ""},
+      {"name": "☆&π▓", "hero": "嫦娥", "kda": "8/6/6", "score": 9.6, "badge": "铜牌发育路"},
+      {"name": "2别坑了打野", "hero": "庄周", "kda": "6/5/17", "score": 12.1, "badge": "金牌游走+MVP"},
+      {"name": "R，w", "hero": "公孙离", "kda": "5/4/7", "score": 8.3, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "玖歌墨白", "hero": "未知", "kda": "4/6/15", "score": 8.7, "badge": ""},
+      {"name": "\\-梦想、编.-", "hero": "米莱狄", "kda": "5/7/4", "score": 6.2, "badge": ""},
+      {"name": "X_NIKE", "hero": "雅典娜", "kda": "4/8/6", "score": 7.1, "badge": ""},
+      {"name": "消遣娱乐心态", "hero": "钟无艳", "kda": "5/3/6", "score": 9.0, "badge": "MVP"},
+      {"name": "你barry哥", "hero": "猪八戒", "kda": "3/5/5", "score": 6.2, "badge": ""}
+    ],
+    "notes": "禁用英雄未能识别；本局我方为红方，经济/击杀均按我方:敌方顺序；系统标注伯仲局；玖歌墨白英雄头像无法识别"
+  },
+  {
+    "id": "m056",
+    "datetime": "09-28 10:26",
+    "duration": "15分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "胜利",
+    "score": "17:19",
+    "economy": "48.5K:44.5K",
+    "bans": [],
+    "hero": "云缨",
+    "kda": "2/8/4",
+    "rating": 5.0,
+    "allies": [
+      {"name": "SKdd", "hero": "云缨", "kda": "2/8/4", "score": 5.0, "badge": ""},
+      {"name": "炎爆de口琴X", "hero": "李信", "kda": "4/4/2", "score": 8.9, "badge": ""},
+      {"name": "神杀，情倩", "hero": "牛魔", "kda": "3/1/7", "score": 7.2, "badge": ""},
+      {"name": ".小茜崽.", "hero": "米莱狄", "kda": "2/5/3", "score": 5.1, "badge": ""},
+      {"name": "置身事外特菜", "hero": "虞姬", "kda": "6/1/4", "score": 11.4, "badge": "银牌发育路+MVP"}
+    ],
+    "enemies": [
+      {"name": "红尘w陌客", "hero": "后羿", "kda": "5/5/1", "score": 5.7, "badge": ""},
+      {"name": "6月", "hero": "貂蝉", "kda": "1/4/4", "score": 5.2, "badge": ""},
+      {"name": "燃箭的大虾", "hero": "狂铁", "kda": "4/2/5", "score": 11.5, "badge": "银牌对抗路+MVP"},
+      {"name": "踹你就像玩", "hero": "孙悟空", "kda": "8/6/1", "score": 8.7, "badge": ""},
+      {"name": "这游戏好玩&", "hero": "瑶", "kda": "1/0/4", "score": 5.7, "badge": ""}
+    ],
+    "notes": "禁用英雄未能识别；击杀少于敌方仍获胜(推塔致胜)；系统标注伯仲局；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m057",
+    "datetime": "09-27 21:11",
+    "duration": "16分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "胜利",
+    "score": "32:32",
+    "economy": "55.5K:52.4K",
+    "bans": [],
+    "hero": "大司命",
+    "kda": "4/9/14",
+    "rating": 9.7,
+    "allies": [
+      {"name": "SKdd", "hero": "大司命", "kda": "4/9/14", "score": 9.7, "badge": "铜牌游走"},
+      {"name": "Daer、李", "hero": "宫本武藏", "kda": "3/4/5", "score": 6.1, "badge": ""},
+      {"name": "♛小小太阳…", "hero": "后羿", "kda": "9/9/7", "score": 8.2, "badge": ""},
+      {"name": "冬誓Forever", "hero": "孙策", "kda": "12/6/4", "score": 10.5, "badge": "铜牌打野+MVP"},
+      {"name": "道声晚安。", "hero": "不知火舞", "kda": "4/4/6", "score": 6.5, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "《梦》永恒", "hero": "米莱狄", "kda": "8/6/7", "score": 9.9, "badge": "铜牌游走+MVP"},
+      {"name": "帅四打五丑", "hero": "亚瑟", "kda": "5/6/2", "score": 7.2, "badge": ""},
+      {"name": "黑哥请败北", "hero": "铠", "kda": "7/7/7", "score": 7.4, "badge": ""},
+      {"name": "飘雪无痕11", "hero": "嫦娥", "kda": "4/5/8", "score": 6.6, "badge": ""},
+      {"name": "菜鸟射手11", "hero": "未知", "kda": "8/8/8", "score": 6.4, "badge": ""}
+    ],
+    "notes": "禁用英雄未能识别；菜鸟射手11英雄头像无法识别；系统标注伯仲局；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m058",
+    "datetime": "09-27 20:10",
+    "duration": "20分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "胜利",
+    "score": "35:27",
+    "economy": "69.9K:65.3K",
+    "bans": [],
+    "hero": "少司缘",
+    "kda": "1/8/2",
+    "rating": 5.1,
+    "allies": [
+      {"name": "SKdd", "hero": "少司缘", "kda": "1/8/2", "score": 5.1, "badge": ""},
+      {"name": "静知年", "hero": "花木兰", "kda": "9/6/7", "score": 7.6, "badge": ""},
+      {"name": "旧版本书", "hero": "李元芳", "kda": "1/4/19", "score": 7.5, "badge": ""},
+      {"name": "张鱼先森", "hero": "海月", "kda": "9/6/13", "score": 10.0, "badge": "铜牌中路"},
+      {"name": "冲峰破云霞", "hero": "镜", "kda": "15/3/5", "score": 11.0, "badge": "铜牌打野+MVP"}
+    ],
+    "enemies": [
+      {"name": "粤K一化州仔", "hero": "姜子牙", "kda": "5/7/17", "score": 8.7, "badge": ""},
+      {"name": "青春染鸿雁", "hero": "武则天", "kda": "3/8/10", "score": 5.5, "badge": ""},
+      {"name": "翻木捉猪屎春", "hero": "伽罗", "kda": "3/9/7", "score": 5.1, "badge": ""},
+      {"name": "暖冬与雪夜66", "hero": "铠", "kda": "10/4/4", "score": 11.6, "badge": "银牌打野+MVP"},
+      {"name": "Y迎风飘三丈", "hero": "孙策", "kda": "6/7/2", "score": 8.7, "badge": ""}
+    ],
+    "notes": "禁用英雄未能识别；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m059",
+    "datetime": "09-27 19:42",
+    "duration": "14分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "胜利",
+    "score": "20:20",
+    "economy": "48.8K:43.7K",
+    "bans": [],
+    "hero": "大司命",
+    "kda": "4/6/7",
+    "rating": 6.6,
+    "allies": [
+      {"name": "SKdd", "hero": "大司命", "kda": "4/6/7", "score": 6.6, "badge": ""},
+      {"name": "小皖.m", "hero": "芈月", "kda": "4/5/2", "score": 5.8, "badge": ""},
+      {"name": "不要er。", "hero": "澜", "kda": "5/4/6", "score": 9.4, "badge": "MVP"},
+      {"name": "念初", "hero": "典韦", "kda": "5/3/1", "score": 6.4, "badge": ""},
+      {"name": "酒栀·", "hero": "露娜", "kda": "2/3/6", "score": 7.5, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "吐你俩扒口水", "hero": "后羿", "kda": "3/5/10", "score": 7.8, "badge": ""},
+      {"name": "你不适合我！", "hero": "盾山", "kda": "5/4/10", "score": 8.4, "badge": ""},
+      {"name": "`1小星星_%", "hero": "貂蝉", "kda": "6/5/6", "score": 9.4, "badge": "MVP"},
+      {"name": "白银或枫树35", "hero": "宫本武藏", "kda": "3/2/2", "score": 6.3, "badge": ""},
+      {"name": "般若是", "hero": "孙悟空", "kda": "3/4/4", "score": 5.2, "badge": ""}
+    ],
+    "notes": "禁用英雄未能识别；英雄名由头像目测识别，个别可能不准"
+  },
+  {
+    "id": "m060",
+    "datetime": "09-27 19:26",
+    "duration": "12分钟",
+    "mode": "排位赛",
+    "party": "",
+    "result": "失败",
+    "score": "5:24",
+    "economy": "31.6K:37.7K",
+    "bans": [],
+    "hero": "少司缘",
+    "kda": "1/7/1",
+    "rating": 4.0,
+    "allies": [
+      {"name": "SKdd", "hero": "少司缘", "kda": "1/7/1", "score": 4.0, "badge": ""},
+      {"name": "XHOwzQgEO5Gl", "hero": "蒙犽", "kda": "1/8/1", "score": 4.9, "badge": ""},
+      {"name": "风吹沙6666", "hero": "曜", "kda": "1/2/3", "score": 6.5, "badge": "MVP"},
+      {"name": "燕子-等我", "hero": "貂蝉", "kda": "1/6/1", "score": 5.5, "badge": ""},
+      {"name": "静思余想", "hero": "未知", "kda": "1/1/3", "score": 5.7, "badge": ""}
+    ],
+    "enemies": [
+      {"name": "901213友哥", "hero": "程咬金", "kda": "8/0/8", "score": 13.9, "badge": "金牌对抗路+MVP"},
+      {"name": "白白还木桶T", "hero": "马可波罗", "kda": "2/2/7", "score": 6.9, "badge": ""},
+      {"name": "慕婉@", "hero": "海月", "kda": "3/0/8", "score": 10.3, "badge": "银牌中路"},
+      {"name": "是你的错我", "hero": "阿轲", "kda": "9/3/6", "score": 8.6, "badge": ""},
+      {"name": "窜饺", "hero": "瑶", "kda": "2/0/15", "score": 11.1, "badge": "金牌游走"}
+    ],
+    "notes": "禁用英雄未能识别；本局我方为红方，经济/击杀均按我方:敌方顺序；静思余想英雄头像无法识别；英雄名由头像目测识别，个别可能不准"
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "m181",
+    "datetime": null,
+    "duration": null,
+    "mode": null,
+    "party": "",
+    "result": null,
+    "score": null,
+    "economy": null,
+    "bans": [],
+    "hero": "未知",
+    "kda": null,
+    "rating": null,
+    "allies": [],
+    "enemies": [],
+    "notes": "两张截图均为快手极速版视频页面（含'允许发送通知'系统弹窗），非对局详情，无法提取任何对局数据"
+  },
+  {
+    "id": "m182",
+    "datetime": null,
+    "duration": null,
+    "mode": null,
+    "party": "",
+    "result": null,
+    "score": null,
+    "economy": null,
+    "bans": [],
+    "hero": "未知",
+    "kda": null,
+    "rating": null,
+    "allies": [],
+    "enemies": [],
+    "notes": "两张截图内容完全相同，均为战绩历史列表页（非对局详情页），无信息卡与玩家列表，无法确定对应单局，无法提取详情数据"
+  }
+]
